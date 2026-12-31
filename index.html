@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A R CLASSES – Isolated 5-Role LMS Portal</title>
+  <title>A R CLASSES – Dedicated Video, Unlisted YouTube &amp; Drive Notes Portal</title>
   <style>
     :root {
       --pw-indigo: #5a4bda;
@@ -44,7 +44,7 @@
       background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
     }
     .nav-wrap {
-      max-width: 1360px; margin: 0 auto; padding: 11px 16px;
+      max-width: 1380px; margin: 0 auto; padding: 11px 16px;
       display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
@@ -69,7 +69,7 @@
     .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 5px 10px; font-size: 0.75rem; }
 
-    .app { max-width: 1360px; margin: 0 auto; padding: 18px 16px; display: grid; grid-template-columns: 245px 1fr; gap: 18px; align-items: start; }
+    .app { max-width: 1380px; margin: 0 auto; padding: 18px 16px; display: grid; grid-template-columns: 255px 1fr; gap: 18px; align-items: start; }
     .sidebar {
       position: sticky; top: 76px; background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow);
@@ -81,7 +81,7 @@
     body.dark .role-banner { color: #a5b4fc; background: rgba(90,75,218,0.22); }
     .side-btn {
       width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
-      padding: 9px 12px; border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      padding: 9px 12px; border-radius: 10px; font-weight: 700; font-size: 0.83rem; cursor: pointer;
     }
     .side-btn.active { background: var(--pw-indigo); color: #fff; }
 
@@ -93,8 +93,23 @@
     }
     .gate-card small { color: var(--muted); font-size: 0.78rem; }
 
+    .filters { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+    .chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .chip.active { background: var(--pw-indigo); border-color: var(--pw-indigo); color: #fff; }
+
     .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 14px; margin-top: 12px; }
-    .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .card-top { padding: 14px 16px; color: #fff; background: linear-gradient(135deg, #3730a3, #6d28d9); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-top.comp { background: linear-gradient(135deg, #0f766e, #2563eb); }
+    .pill { background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; }
+    .card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .lec-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 0.8rem; }
+    .lec-row:last-child { border-bottom: none; }
+    .lec-btn { background: none; border: none; color: var(--pw-indigo); font-weight: 700; text-align: left; cursor: pointer; }
+    body.dark .lec-btn { color: #a5b4fc; }
+    .card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .strike { font-size: 0.76rem; color: var(--muted); text-decoration: line-through; margin-left: 4px; }
+
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
     .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .kpi small { color: var(--muted); font-weight: 700; display: block; }
@@ -107,6 +122,7 @@
     .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
     .b-ok { background: rgba(13,148,136,0.16); color: var(--pw-teal); }
     .b-no { background: rgba(220,38,38,0.15); color: var(--pw-red); }
+    .b-yt { background: rgba(90,75,218,0.15); color: var(--pw-indigo); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .span-2 { grid-column: 1 / -1; }
@@ -116,15 +132,20 @@
     .overlay.drawer { justify-content: flex-end; padding: 0; }
     .overlay.open { display: flex; }
     .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; padding: 20px; position: relative; }
-    .modal.wide { max-width: 920px; }
+    .modal.wide { max-width: 960px; }
     .drawer-panel { background: var(--bg); width: 100%; max-width: 420px; height: 100%; display: flex; flex-direction: column; border-left: 1px solid var(--border); }
     .drawer-head, .drawer-foot { background: var(--surface); padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     .drawer-foot { border-top: 1px solid var(--border); border-bottom: none; display: block; }
     .drawer-body { flex: 1; overflow-y: auto; padding: 14px; }
     .close-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; width: 32px; height: 32px; font-size: 1.15rem; cursor: pointer; }
 
-    .video-box { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; margin-top: 10px; }
+    .player-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-top: 10px; }
+    .video-box { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; }
     .video-box iframe, .video-box video { width: 100%; height: 100%; border: 0; }
+    .playlist { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; max-height: 360px; overflow-y: auto; }
+    .play-item { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 8px 10px; margin-bottom: 7px; cursor: pointer; font-size: 0.81rem; font-weight: 700; }
+    .play-item.active { border-color: var(--pw-indigo); background: rgba(90,75,218,0.12); }
+
     .opt { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-top: 7px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-weight: 600; }
     .opt.ok { border-color: #16a34a; background: rgba(22,163,74,0.14); }
     .opt.bad { border-color: #dc2626; background: rgba(220,38,38,0.14); }
@@ -133,15 +154,16 @@
       .app { grid-template-columns: 1fr; }
       .sidebar { position: static; flex-direction: row; overflow-x: auto; }
       .role-banner { display: none; }
-      .grid-2 { grid-template-columns: 1fr; }
+      .player-layout, .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <div class="announce">
-    <span>🎓 <strong>A R CLASSES</strong> • Isolated 5-Role Portal</span>
+    <span>🎓 <strong>A R CLASSES</strong> • Dedicated Video, Unlisted YouTube &amp; Drive Notes Portal</span>
     <span>WhatsApp &amp; Payment: <a href="https://wa.me/918951732203" target="_blank">+91 8951732203</a></span>
+    <span>Promos: <b>AR20</b> (20% OFF) • <b>NET10</b> (10% OFF)</span>
   </div>
 
   <header>
@@ -192,19 +214,20 @@
 
     const ROLE_TABS = {
       student: [
-        { id: "batches", label: "📚 Batches & Enroll" },
-        { id: "classroom", label: "🎬 My Classroom" },
+        { id: "batches", label: "📚 All 8 Batches" },
+        { id: "watch_videos", label: "🎬 Watch Videos" },
+        { id: "student_notes", label: "📁 Google Drive Notes" },
         { id: "syllabus", label: "📑 Syllabus" },
-        { id: "notes", label: "📄 Notes & DPPs" },
         { id: "doubts", label: "❓ Doubt Sessions" },
         { id: "quiz", label: "📝 DPP Quiz" },
         { id: "progress", label: "📊 Progress Report" }
       ],
       teacher: [
+        { id: "upload_videos", label: "⬆️ Upload Videos Portal" },
+        { id: "yt_links", label: "▶️ YouTube Unlisted Portal" },
+        { id: "drive_notes", label: "📁 Drive Notes Portal" },
         { id: "attendance", label: "📅 Daily Attendance" },
-        { id: "upload", label: "⬆️ Upload Video" },
         { id: "syllabus", label: "📑 Attach Syllabus" },
-        { id: "notes", label: "📄 Attach Notes" },
         { id: "doubts", label: "❓ Resolve Doubts" },
         { id: "students", label: "🧑‍🎓 Enrolled Students" },
         { id: "progress", label: "📊 Progress Report" }
@@ -225,7 +248,7 @@
         { id: "backup", label: "💾 Backup & Reset" }
       ],
       support: [
-        { id: "diagnostics", label: "🛠️ Link Diagnostics" },
+        { id: "diagnostics", label: "🛠️ Video Link Diagnostics" },
         { id: "doubts", label: "❓ Support Queue" },
         { id: "contact", label: "📞 WhatsApp & Config" },
         { id: "backup", label: "💾 Storage & Reset" }
@@ -234,50 +257,82 @@
 
     const DEFAULT_CFG = { academy: "A R CLASSES", wa: "918951732203", phone: "8951732203", upi: "8951732203@upi", payLink: "https://rzp.io/l/ar-classes-batch", doubtLink: "https://meet.google.com/" };
     const DEFAULT_BATCHES = [
-      { id: "cls10", level: "Class 10", title: "Board Achievers – Class 10", fee: 1499, lectures: [{ id: "10-1", title: "Lec 01: Quadratic Equations", dur: "58m", ytId: "dQw4w9WgXcQ", kind: "yt" }] },
-      { id: "net", level: "NET / JRF", title: "CSIR-NET & JRF Maths", fee: 4999, lectures: [{ id: "n-1", title: "Lec 01: Real Analysis", dur: "92m", ytId: "dQw4w9WgXcQ", kind: "yt" }] },
-      { id: "kset", level: "KSET", title: "KSET Paper-II Complete", fee: 3499, lectures: [{ id: "k-1", title: "Lec 01: Abstract Algebra", dur: "76m", ytId: "dQw4w9WgXcQ", kind: "yt" }] }
+      { id: "cls8", track: "School", level: "Class 8", title: "Foundation Maths – Class 8", teacher: "Dr. Abhilash L. N.", validity: "1 Year", fee: 999, mrp: 1999, lectures: [{ id: "8-1", title: "Lec 01: Rational Numbers", dur: "42m", ytId: "dQw4w9WgXcQ", kind: "yt-unlisted" }, { id: "8-2", title: "Lec 02: Linear Equations", dur: "48m", ytId: "dQw4w9WgXcQ", kind: "yt-unlisted" }] },
+      { id: "cls9", track: "School", level: "Class 9", title: "Concept Builder – Class 9", teacher: "Dr. Abhilash L. N.", validity: "1 Year", fee: 1199, mrp: 2299, lectures: [{ id: "9-1", title: "Lec 01: Polynomials", dur: "55m", ytId: "dQw4w9WgXcQ", kind: "yt-unlisted" }] },
+      { id: "cls10", track: "School", level: "Class 10", title: "Board Achievers – Class 10", teacher: "Dr. Abhilash L. N.", validity: "1 Year", fee: 1499, mrp: 2999, lectures: [{ id: "10-1", title: "Lec 01: Quadratic Equations", dur: "58m", ytId: "dQw4w9WgXcQ", kind: "yt-unlisted" }] },
+      { id: "cls11", track: "School", level: "Class 11", title: "Core Calculus – Class 11", teacher: "A R Senior Faculty", validity: "1 Year", fee: 1999, mrp: 3999, lectures: [{ id: "11-1", title: "Lec 01: Limits", dur: "64m", ytId: "dQw4w9WgXcQ", kind: "yt-unlisted" }] },
+      { id: "cls12", track: "School", level: "Class 12", title: "Senior Board Mastery – Class 12", teacher: "A R Senior Faculty", validity: "1 Year", fee: 2199, mrp: 4299, lectures: [{ id: "12-1", title: "Lec 01: Definite Integrals", dur: "70m", ytId: "dQw4w9WgXcQ", kind: "yt-unlisted" }] },
+      { id: "jee", track: "Competitive", level: "JEE Advanced", title: "Ranker Vault – JEE Advanced", teacher: "A R Senior Faculty", validity: "18 Months", fee: 3999, mrp: 7999, lectures: [{ id: "j-1", title: "Lec 01: Complex Numbers", dur: "85m", ytId: "dQw4w9WgXcQ", kind: "yt-unlisted" }] },
+      { id: "net", track: "Competitive", level: "NET / JRF", title: "CSIR-NET & JRF Maths", teacher: "Dr. Abhilash L. N.", validity: "18 Months", fee: 4999, mrp: 9999, lectures: [{ id: "n-1", title: "Lec 01: Real Analysis", dur: "92m", ytId: "dQw4w9WgXcQ", kind: "yt-unlisted" }] },
+      { id: "kset", track: "Competitive", level: "KSET", title: "KSET Paper-II Complete", teacher: "Dr. Abhilash L. N.", validity: "12 Months", fee: 3499, mrp: 6999, lectures: [{ id: "k-1", title: "Lec 01: Abstract Algebra", dur: "76m", ytId: "dQw4w9WgXcQ", kind: "yt-unlisted" }] }
     ];
     const QUIZ = [
       { q: "Eigenvalues of a real symmetric matrix are always:", opts: ["Zero", "Real", "Imaginary", "Distinct"], ans: 1 },
-      { q: "∫₀^(π/2) log(tan x) dx equals:", opts: ["π/2", "1", "0", "-π/2"], ans: 2 }
+      { q: "∫₀^(π/2) log(tan x) dx equals:", opts: ["π/2", "1", "0", "-π/2"], ans: 2 },
+      { q: "Real roots of x² + 4x + 5 = 0:", opts: ["0", "1", "2", "Infinite"], ans: 0 }
     ];
+    const PROMOS = { AR20: 0.2, NET10: 0.1 };
+    const TRACKS = ["All", "School", "Competitive"];
 
-    let cfg = JSON.parse(localStorage.getItem("ar5_cfg") || "null") || DEFAULT_CFG;
-    let batches = JSON.parse(localStorage.getItem("ar5_batches") || "null") || DEFAULT_BATCHES;
-    let teachers = JSON.parse(localStorage.getItem("ar5_teachers") || "null") || [{ id: "t1", name: "Dr. Abhilash L. N.", subject: "Higher Maths", phone: "8951732203" }];
-    let students = JSON.parse(localStorage.getItem("ar5_students") || "null") || [
-      { id: "s1", name: "Rohan Kulkarni", batch: "Class 10", phone: "9845000001" },
-      { id: "s2", name: "Sneha Patil", batch: "NET / JRF", phone: "9845000002" }
+    let cfg = JSON.parse(localStorage.getItem("ar_m_cfg") || "null") || DEFAULT_CFG;
+    let batches = JSON.parse(localStorage.getItem("ar_m_batches") || "null") || DEFAULT_BATCHES;
+    let teachers = JSON.parse(localStorage.getItem("ar_m_teachers") || "null") || [
+      { id: "t1", name: "Dr. Abhilash L. N.", subject: "Higher Maths (NET/JRF/KSET)", phone: "8951732203" },
+      { id: "t2", name: "A R Senior Faculty", subject: "JEE Advanced & Class 11–12", phone: "8951732203" }
     ];
-    let syllabus = JSON.parse(localStorage.getItem("ar5_syllabus") || "null") || [{ id: "sy1", batch: "Class 10", title: "Class 10 Maths Syllabus", url: "https://drive.google.com/" }];
-    let notes = JSON.parse(localStorage.getItem("ar5_notes") || "null") || [{ id: "n1", batch: "Class 10", title: "Quadratic Notes", url: "https://drive.google.com/" }];
-    let doubts = JSON.parse(localStorage.getItem("ar5_doubts") || "null") || [{ id: "d1", student: "Rohan Kulkarni", batch: "Class 10", question: "Discriminant sign meaning?", reply: "Δ > 0 gives two distinct real roots." }];
-    let attendance = JSON.parse(localStorage.getItem("ar5_att") || "{}");
-    let watched = JSON.parse(localStorage.getItem("ar5_watched") || "[]");
-    let enrolled = JSON.parse(localStorage.getItem("ar5_enrolled") || '["cls10"]');
-    let cart = JSON.parse(localStorage.getItem("ar5_cart") || "[]");
-    let bestScore = Number(localStorage.getItem("ar5_best") || "0");
-    let session = JSON.parse(localStorage.getItem("ar5_session") || "null"); // { role, name }
-    let activeTab = "";
+    let students = JSON.parse(localStorage.getItem("ar_m_students") || "null") || [
+      { id: "s1", name: "Rohan Kulkarni", batch: "Class 10", phone: "9845000001" },
+      { id: "s2", name: "Sneha Patil", batch: "NET / JRF", phone: "9845000002" },
+      { id: "s3", name: "Kiran Gowda", batch: "KSET", phone: "9845000003" }
+    ];
+    let syllabus = JSON.parse(localStorage.getItem("ar_m_syllabus") || "null") || [{ id: "sy1", batch: "Class 10", title: "Class 10 Maths Syllabus", url: "https://drive.google.com/" }];
+    let driveNotes = JSON.parse(localStorage.getItem("ar_m_notes") || "null") || [
+      { id: "n1", batchId: "cls10", batch: "Board Achievers – Class 10", title: "Quadratic Equations Notes (Drive)", url: "https://drive.google.com/", updated: "2027-01-01" },
+      { id: "n2", batchId: "net", batch: "CSIR-NET & JRF Maths", title: "Real Analysis Metric Spaces PDF", url: "https://drive.google.com/", updated: "2027-01-01" }
+    ];
+    let doubts = JSON.parse(localStorage.getItem("ar_m_doubts") || "null") || [{ id: "d1", student: "Rohan Kulkarni", batch: "Class 10", question: "Discriminant sign meaning?", reply: "Δ > 0 gives two distinct real roots." }];
+    let attendance = JSON.parse(localStorage.getItem("ar_m_att") || "{}");
+    let watched = JSON.parse(localStorage.getItem("ar_m_watched") || "[]");
+    let enrolled = JSON.parse(localStorage.getItem("ar_m_enrolled") || '["cls8"]');
+    let cart = JSON.parse(localStorage.getItem("ar_m_cart") || "[]");
+    let lecNotes = JSON.parse(localStorage.getItem("ar_m_lec_notes") || "{}");
+    let bestScore = Number(localStorage.getItem("ar_m_best") || "0");
+    let session = JSON.parse(localStorage.getItem("ar_m_session") || "null");
+
+    let activeTab = "", activeTrack = "All", studentBatchFilter = "All", promo = null, qi = 0, qs = 0;
     const localVideoUrls = {};
 
-    if (localStorage.getItem("ar5_dark") === "1") { document.body.classList.add("dark"); document.getElementById("theme-btn").innerText = "☀️"; }
-    function toggleTheme() { document.body.classList.toggle("dark"); const d = document.body.classList.contains("dark"); localStorage.setItem("ar5_dark", d ? "1" : "0"); document.getElementById("theme-btn").innerText = d ? "☀️" : "🌙"; }
+    if (localStorage.getItem("ar_m_dark") === "1") { document.body.classList.add("dark"); document.getElementById("theme-btn").innerText = "☀️"; }
+    function toggleTheme() { document.body.classList.toggle("dark"); const d = document.body.classList.contains("dark"); localStorage.setItem("ar_m_dark", d ? "1" : "0"); document.getElementById("theme-btn").innerText = d ? "☀️" : "🌙"; }
 
     function save() {
-      localStorage.setItem("ar5_cfg", JSON.stringify(cfg));
-      localStorage.setItem("ar5_batches", JSON.stringify(batches));
-      localStorage.setItem("ar5_teachers", JSON.stringify(teachers));
-      localStorage.setItem("ar5_students", JSON.stringify(students));
-      localStorage.setItem("ar5_syllabus", JSON.stringify(syllabus));
-      localStorage.setItem("ar5_notes", JSON.stringify(notes));
-      localStorage.setItem("ar5_doubts", JSON.stringify(doubts));
-      localStorage.setItem("ar5_att", JSON.stringify(attendance));
-      localStorage.setItem("ar5_watched", JSON.stringify(watched));
-      localStorage.setItem("ar5_enrolled", JSON.stringify(enrolled));
-      localStorage.setItem("ar5_cart", JSON.stringify(cart));
-      localStorage.setItem("ar5_session", JSON.stringify(session));
+      localStorage.setItem("ar_m_cfg", JSON.stringify(cfg));
+      localStorage.setItem("ar_m_batches", JSON.stringify(batches));
+      localStorage.setItem("ar_m_teachers", JSON.stringify(teachers));
+      localStorage.setItem("ar_m_students", JSON.stringify(students));
+      localStorage.setItem("ar_m_syllabus", JSON.stringify(syllabus));
+      localStorage.setItem("ar_m_notes", JSON.stringify(driveNotes));
+      localStorage.setItem("ar_m_doubts", JSON.stringify(doubts));
+      localStorage.setItem("ar_m_att", JSON.stringify(attendance));
+      localStorage.setItem("ar_m_watched", JSON.stringify(watched));
+      localStorage.setItem("ar_m_enrolled", JSON.stringify(enrolled));
+      localStorage.setItem("ar_m_cart", JSON.stringify(cart));
+      localStorage.setItem("ar_m_lec_notes", JSON.stringify(lecNotes));
+      localStorage.setItem("ar_m_session", JSON.stringify(session));
+    }
+
+    function extractYtId(raw) {
+      const s = (raw || "").trim();
+      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      if (m) return m[1];
+      return /^[A-Za-z0-9_-]{11}$/.test(s) ? s : "";
+    }
+
+    function normalizeDriveUrl(raw) {
+      const s = (raw || "").trim();
+      if (!s) return "";
+      if (/^https?:\/\//i.test(s)) return s;
+      return "https://drive.google.com/drive/folders/" + encodeURIComponent(s);
     }
 
     function openLoginModal(role) {
@@ -297,19 +352,14 @@
 
     function doLogin(role) {
       const c = CREDENTIALS[role];
-      const u = document.getElementById("lu").value.trim(), p = document.getElementById("lp").value.trim();
-      if (u !== c.user || p !== c.pass) return alert("Wrong credentials for " + c.label);
+      if (document.getElementById("lu").value.trim() !== c.user || document.getElementById("lp").value.trim() !== c.pass) return alert("Wrong credentials for " + c.label);
       session = { role, name: c.name };
       activeTab = ROLE_TABS[role][0].id;
       save(); closeModal(); render();
     }
 
     function logout() { session = null; activeTab = ""; save(); closeCart(); render(); }
-
-    function canAccessTab(tabId) {
-      if (!session) return false;
-      return (ROLE_TABS[session.role] || []).some(t => t.id === tabId);
-    }
+    function canAccessTab(id) { return session && (ROLE_TABS[session.role] || []).some(t => t.id === id); }
 
     function render() {
       const badge = document.getElementById("session-badge");
@@ -323,7 +373,7 @@
         document.getElementById("main-view").innerHTML = `
           <div class="panel">
             <h2>Select Your Separate Login Portal</h2>
-            <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Each role only sees its own tabs and workspace. No cross-portal visibility.</p>
+            <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Teachers have separate portals for <b>Video Uploads</b>, <b>YouTube Unlisted Links</b>, and <b>Google Drive Notes</b>; Students have dedicated <b>Watch Videos</b> and <b>Google Drive Notes</b> tabs across all ${batches.length} batches.</p>
             <div class="gate-grid">
               ${Object.entries(CREDENTIALS).map(([k, v]) => `
                 <div class="gate-card">
@@ -349,13 +399,15 @@
 
       const main = document.getElementById("main-view");
       if (activeTab === "batches") return renderStudentBatches(main);
-      if (activeTab === "classroom") return renderClassroom(main);
+      if (activeTab === "watch_videos") return renderStudentWatchVideos(main);
+      if (activeTab === "student_notes") return renderStudentDriveNotes(main);
+      if (activeTab === "upload_videos") return renderTeacherUploadVideos(main);
+      if (activeTab === "yt_links") return renderTeacherYtUnlisted(main);
+      if (activeTab === "drive_notes") return renderTeacherDriveNotes(main);
       if (activeTab === "batches_admin") return renderAdminBatches(main);
       if (activeTab === "attendance" || activeTab === "child_att") return renderAttendance(main, activeTab === "child_att");
       if (activeTab === "progress") return renderProgress(main);
       if (activeTab === "syllabus") return renderSyllabus(main);
-      if (activeTab === "notes") return renderNotes(main);
-      if (activeTab === "upload") return renderUpload(main);
       if (activeTab === "doubts") return renderDoubts(main);
       if (activeTab === "quiz") return renderQuiz(main);
       if (activeTab === "payments") return renderPayments(main);
@@ -366,29 +418,171 @@
       if (activeTab === "backup") return renderBackup(main);
     }
 
-    function renderStudentBatches(main) {
-      main.innerHTML = `<div class="panel"><h2>📚 Available Batches</h2><div class="cards">${batches.map(b => `
-        <div class="card">
-          <strong>${b.title}</strong>
-          <small style="color:var(--muted);">${b.level} • ₹${b.fee}</small>
-          <div style="display:flex;gap:6px;margin-top:auto;">
-            ${enrolled.includes(b.id) ? `<span class="badge b-ok">Enrolled</span>` : `<button class="btn btn-primary btn-sm" onclick="if(!cart.includes('${b.id}'))cart.push('${b.id}');save();render();openCart();">+ Cart</button>`}
-          </div>
-        </div>`).join("")}</div></div>`;
+    // TEACHER: Separate Upload Videos Portal (all 8 batches)
+    function renderTeacherUploadVideos(main) {
+      main.innerHTML = `<div class="panel">
+        <h2>⬆️ Upload Videos Portal (All Batches)</h2>
+        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Upload recorded <b>.mp4 / .webm</b> files directly to any batch in A R CLASSES (active in current browser session).</p>
+        <div class="grid-2">
+          <select id="uv-batch" class="field">${batches.map(b => `<option value="${b.id}">${b.title} (${b.level})</option>`).join("")}</select>
+          <input id="uv-dur" class="field" placeholder="Duration (e.g. 50m)" value="50m" />
+          <input id="uv-title" class="field span-2" placeholder="Lecture / Recording Title" />
+          <input id="uv-file" type="file" accept="video/*" class="field span-2" />
+        </div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="uploadLocalBatchVideo()">⬆️ Upload Video to Selected Batch</button>
+        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Uploaded Session Lectures</th></tr></thead><tbody>
+          ${batches.map(b => {
+            const localOnes = b.lectures.filter(l => l.kind === "local");
+            return `<tr><td><strong>${b.title}</strong></td><td>${localOnes.length ? localOnes.map(l => `<span class="badge b-ok" style="margin-right:4px;">${l.title}</span>`).join("") : `<span style="color:var(--muted);">No local file uploaded yet</span>`}</td></tr>`;
+          }).join("")}
+        </tbody></table></div>
+      </div>`;
     }
 
-    function renderClassroom(main) {
-      const my = batches.filter(b => enrolled.includes(b.id));
-      main.innerHTML = `<div class="panel"><h2>🎬 My Classroom</h2><div class="cards">${my.map(b => `
-        <div class="card"><strong>${b.title}</strong>${b.lectures.map(l => `<button class="btn btn-ghost btn-sm" onclick="openPlayer('${b.id}','${l.id}')">${watched.includes(l.id) ? "✅" : "▶"} ${l.title}</button>`).join("")}</div>`).join("")}</div></div>`;
+    function uploadLocalBatchVideo() {
+      const b = batches.find(x => x.id === document.getElementById("uv-batch").value);
+      const title = document.getElementById("uv-title").value.trim();
+      const dur = document.getElementById("uv-dur").value.trim() || "45m";
+      const file = document.getElementById("uv-file").files[0];
+      if (!title || !file) return alert("Enter a lecture title and choose a video file.");
+      const id = "loc-" + Date.now();
+      localVideoUrls[id] = URL.createObjectURL(file);
+      b.lectures.push({ id, title: `${title} [Uploaded Video]`, dur, kind: "local" });
+      save(); alert(`Uploaded "${title}" to ${b.title}.`); render();
+    }
+
+    // TEACHER: Separate YouTube Unlisted Link Portal
+    function renderTeacherYtUnlisted(main) {
+      main.innerHTML = `<div class="panel">
+        <h2>▶️ YouTube Unlisted Link Portal</h2>
+        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Attach <b>Unlisted YouTube</b> watch/share links or 11-character video IDs to any batch.</p>
+        <div class="grid-2">
+          <select id="yt-batch" class="field">${batches.map(b => `<option value="${b.id}">${b.title} (${b.level})</option>`).join("")}</select>
+          <input id="yt-dur" class="field" placeholder="Duration (e.g. 60m)" value="60m" />
+          <input id="yt-title" class="field span-2" placeholder="Lecture Title (e.g. Lec 03: Matrices Unlisted)" />
+          <input id="yt-url" class="field span-2" placeholder="https://youtu.be/... or https://www.youtube.com/watch?v=... or Video ID" />
+        </div>
+        <button class="btn btn-teal" style="margin-top:10px;" onclick="attachYtUnlisted()">+ Attach Unlisted YouTube Link</button>
+        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Lecture</th><th>Video ID</th><th>Privacy</th><th></th></tr></thead><tbody>
+          ${batches.flatMap(b => b.lectures.filter(l => l.kind !== "local").map(l => `
+            <tr><td>${b.title}</td><td><strong>${l.title}</strong></td><td><code>${l.ytId || "dQw4w9WgXcQ"}</code></td><td><span class="badge b-yt">UNLISTED</span></td>
+            <td><button class="btn btn-ghost btn-sm" onclick="openPlayer('${b.id}','${l.id}')">Preview</button></td></tr>
+          `)).join("")}
+        </tbody></table></div>
+      </div>`;
+    }
+
+    function attachYtUnlisted() {
+      const b = batches.find(x => x.id === document.getElementById("yt-batch").value);
+      const title = document.getElementById("yt-title").value.trim();
+      const dur = document.getElementById("yt-dur").value.trim() || "60m";
+      const ytId = extractYtId(document.getElementById("yt-url").value);
+      if (!title || !ytId) return alert("Enter a lecture title and a valid YouTube URL or 11-char ID.");
+      b.lectures.push({ id: "yt-" + Date.now(), title, dur, ytId, kind: "yt-unlisted" });
+      save(); alert(`Attached Unlisted YouTube lecture to ${b.title}.`); render();
+    }
+
+    // TEACHER: Separate Google Drive Notes Portal
+    function renderTeacherDriveNotes(main) {
+      main.innerHTML = `<div class="panel">
+        <h2>📁 Google Drive Notes Portal (Teacher)</h2>
+        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Publish Google Drive PDF/folder links for students by batch.</p>
+        <div class="grid-2">
+          <select id="dn-batch" class="field">${batches.map(b => `<option value="${b.id}">${b.title} (${b.level})</option>`).join("")}</select>
+          <input id="dn-title" class="field" placeholder="Notes / DPP Title (e.g. Calculus Formula PDF)" />
+          <input id="dn-url" class="field span-2" placeholder="https://drive.google.com/file/d/... or Drive Folder Link" />
+        </div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="publishDriveNote()">+ Publish Google Drive Notes</button>
+        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Notes Title</th><th>Drive Link</th><th></th></tr></thead><tbody>
+          ${driveNotes.map(n => `
+            <tr><td>${n.batch}</td><td><strong>${n.title}</strong></td>
+            <td><a class="btn btn-ghost btn-sm" href="${n.url}" target="_blank">Open Drive</a></td>
+            <td><button class="btn btn-danger btn-sm" onclick="driveNotes=driveNotes.filter(x=>x.id!=='${n.id}');save();render();">✕</button></td></tr>
+          `).join("")}
+        </tbody></table></div>
+      </div>`;
+    }
+
+    function publishDriveNote() {
+      const b = batches.find(x => x.id === document.getElementById("dn-batch").value);
+      const title = document.getElementById("dn-title").value.trim();
+      const url = normalizeDriveUrl(document.getElementById("dn-url").value);
+      if (!title || !url) return alert("Enter notes title and Google Drive link.");
+      driveNotes.unshift({ id: "dn-" + Date.now(), batchId: b.id, batch: b.title, title, url, updated: new Date().toISOString().slice(0, 10) });
+      save(); alert(`Google Drive notes published for ${b.title}.`); render();
+    }
+
+    // STUDENT: Dedicated Watch Videos Vault (all 8 batches)
+    function renderStudentWatchVideos(main) {
+      const filteredBatches = studentBatchFilter === "All" ? batches : batches.filter(b => b.id === studentBatchFilter);
+      main.innerHTML = `<div class="panel">
+        <h2>🎬 Student Video Classroom Vault</h2>
+        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Watch Unlisted YouTube lectures and uploaded batch recordings across all batches.</p>
+        <div class="filters">
+          <button class="chip ${studentBatchFilter === "All" ? "active" : ""}" onclick="studentBatchFilter='All';render();">All Batches</button>
+          ${batches.map(b => `<button class="chip ${studentBatchFilter === b.id ? "active" : ""}" onclick="studentBatchFilter='${b.id}';render();">${b.level}</button>`).join("")}
+        </div>
+        <div class="cards">
+          ${filteredBatches.map(b => `
+            <div class="card">
+              <div class="card-top ${b.track === "Competitive" ? "comp" : ""}"><div><span class="pill">${b.level}</span><h3 style="margin-top:6px;">${b.title}</h3></div><span class="pill">${b.lectures.length} Videos</span></div>
+              <div class="card-body">
+                ${b.lectures.map(l => `
+                  <div class="lec-row">
+                    <button class="lec-btn" onclick="openPlayer('${b.id}','${l.id}')">${watched.includes(l.id) ? "✅" : "▶"} ${l.title}</button>
+                    <span class="badge ${l.kind === "local" ? "b-ok" : "b-yt"}">${l.kind === "local" ? "UPLOAD" : "UNLISTED"}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>`;
+    }
+
+    // STUDENT: Dedicated Google Drive Notes Viewer
+    function renderStudentDriveNotes(main) {
+      const list = studentBatchFilter === "All" ? driveNotes : driveNotes.filter(n => n.batchId === studentBatchFilter);
+      main.innerHTML = `<div class="panel">
+        <h2>📁 Google Drive Notes (Student Portal)</h2>
+        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Access notes and DPPs shared by teachers via Google Drive.</p>
+        <div class="filters">
+          <button class="chip ${studentBatchFilter === "All" ? "active" : ""}" onclick="studentBatchFilter='All';render();">All Batches</button>
+          ${batches.map(b => `<button class="chip ${studentBatchFilter === b.id ? "active" : ""}" onclick="studentBatchFilter='${b.id}';render();">${b.level}</button>`).join("")}
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Notes / DPP Title</th><th>Updated</th><th>Action</th></tr></thead><tbody>
+          ${list.length ? list.map(n => `
+            <tr><td>${n.batch}</td><td><strong>${n.title}</strong></td><td>${n.updated || "-"}</td>
+            <td><a class="btn btn-primary btn-sm" href="${n.url}" target="_blank">Open Google Drive</a></td></tr>
+          `).join("") : `<tr><td colspan="4" style="color:var(--muted);">No Google Drive notes for this batch yet.</td></tr>`}
+        </tbody></table></div>
+      </div>`;
+    }
+
+    function renderStudentBatches(main) {
+      const list = batches.filter(b => activeTrack === "All" || b.track === activeTrack);
+      main.innerHTML = `<div class="panel"><h2>📚 All Batches (${list.length})</h2>
+        <div class="filters">${TRACKS.map(t => `<button class="chip ${t === activeTrack ? "active" : ""}" onclick="activeTrack='${t}';render();">${t}</button>`).join("")}</div>
+        <div class="cards">${list.map(b => `
+          <div class="card">
+            <div class="card-top ${b.track === "Competitive" ? "comp" : ""}"><div><span class="pill">${b.level}</span><h3 style="margin-top:6px;">${b.title}</h3></div><span class="pill">${enrolled.includes(b.id) ? "ENROLLED" : b.validity}</span></div>
+            <div class="card-body">
+              <small style="color:var(--muted);">👨‍🏫 ${b.teacher} • ${b.lectures.length} lectures</small>
+              ${b.lectures.map(l => `<div class="lec-row"><button class="lec-btn" onclick="openPlayer('${b.id}','${l.id}')">${watched.includes(l.id) ? "✅" : "▶"} ${l.title}</button><small style="color:var(--muted);">${l.dur}</small></div>`).join("")}
+              <div class="card-foot">
+                <div><strong>₹${b.fee}</strong><span class="strike">₹${b.mrp || b.fee + 500}</span></div>
+                ${enrolled.includes(b.id) ? `<button class="btn btn-teal btn-sm" onclick="studentBatchFilter='${b.id}';activeTab='watch_videos';render();">Watch</button>` : `<button class="btn btn-primary btn-sm" onclick="if(!cart.includes('${b.id}'))cart.push('${b.id}');save();render();openCart();">+ Cart</button>`}
+              </div>
+            </div>
+          </div>`).join("")}</div></div>`;
     }
 
     function renderAdminBatches(main) {
       main.innerHTML = `<div class="panel"><h2>📚 Batches &amp; Fee Control</h2>
-        <div class="grid-2"><input id="ab-t" class="field" placeholder="New Batch Title" /><input id="ab-l" class="field" placeholder="Level (e.g. Class 12)" /><input id="ab-f" class="field" type="number" placeholder="Fee (INR)" value="1999" /><button class="btn btn-primary btn-sm" onclick="addBatch()">+ Create Batch</button></div>
+        <div class="grid-2"><input id="ab-t" class="field" placeholder="New Batch Title" /><input id="ab-l" class="field" placeholder="Level" /><input id="ab-f" class="field" type="number" value="1999" /><button class="btn btn-primary btn-sm" onclick="addBatch()">+ Add Batch</button></div>
         <div class="table-wrap"><table><thead><tr><th>Title</th><th>Level</th><th>Fee</th></tr></thead><tbody>${batches.map(b => `<tr><td><strong>${b.title}</strong></td><td>${b.level}</td><td>₹${b.fee}</td></tr>`).join("")}</tbody></table></div></div>`;
     }
-    function addBatch() { const t = document.getElementById("ab-t").value.trim(); if (!t) return; batches.push({ id: "b-" + Date.now(), title: t, level: document.getElementById("ab-l").value.trim() || "Custom", fee: Number(document.getElementById("ab-f").value) || 999, lectures: [] }); save(); render(); }
+    function addBatch() { const t = document.getElementById("ab-t").value.trim(); if (!t) return; batches.push({ id: "b-" + Date.now(), track: "School", title: t, teacher: "A R Faculty", validity: "1 Year", level: document.getElementById("ab-l").value.trim() || "Custom", fee: Number(document.getElementById("ab-f").value) || 999, mrp: 2999, lectures: [] }); save(); render(); }
 
     function renderAttendance(main, readOnly) {
       const d = new Date().toISOString().slice(0, 10);
@@ -403,7 +597,7 @@
       const days = Object.keys(attendance);
       const totalL = batches.reduce((s, b) => s + b.lectures.length, 0);
       main.innerHTML = `<div class="panel"><h2>📊 Learning Progress Report</h2>
-        <div class="kpis"><div class="kpi"><small>Lectures Watched</small><strong>${watched.length}/${totalL}</strong></div><div class="kpi"><small>Best DPP Score</small><strong>${bestScore}/${QUIZ.length}</strong></div></div>
+        <div class="kpis"><div class="kpi"><small>Lectures Watched</small><strong>${watched.length}/${totalL}</strong></div><div class="kpi"><small>Drive Notes Published</small><strong>${driveNotes.length}</strong></div><div class="kpi"><small>Best DPP Score</small><strong>${bestScore}/${QUIZ.length}</strong></div></div>
         <div class="table-wrap"><table><thead><tr><th>Student</th><th>Batch</th><th>Attendance %</th></tr></thead><tbody>${students.map(s => { let p = 0, m = 0; days.forEach(d => { if (attendance[d][s.id]) { m++; if (attendance[d][s.id] === "P") p++; } }); return `<tr><td><strong>${s.name}</strong></td><td>${s.batch}</td><td>${m ? Math.round((p / m) * 100) : 0}%</td></tr>`; }).join("")}</tbody></table></div></div>`;
     }
 
@@ -414,46 +608,18 @@
         <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Title</th><th>Link</th></tr></thead><tbody>${syllabus.map(s => `<tr><td>${s.batch}</td><td>${s.title}</td><td><a class="btn btn-ghost btn-sm" href="${s.url}" target="_blank">Open</a></td></tr>`).join("")}</tbody></table></div></div>`;
     }
 
-    function renderNotes(main) {
-      const canEdit = session.role === "teacher";
-      main.innerHTML = `<div class="panel"><h2>📄 Notes &amp; DPPs</h2>
-        ${canEdit ? `<div class="grid-2"><input id="nb" class="field" placeholder="Batch" /><input id="nt" class="field" placeholder="Title" /><input id="nu" class="field span-2" placeholder="PDF / Drive URL" /></div><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="notes.unshift({id:'n'+Date.now(),batch:document.getElementById('nb').value||'All',title:document.getElementById('nt').value,url:document.getElementById('nu').value});save();render();">+ Attach</button>` : ""}
-        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Title</th><th>Link</th></tr></thead><tbody>${notes.map(n => `<tr><td>${n.batch}</td><td>${n.title}</td><td><a class="btn btn-ghost btn-sm" href="${n.url}" target="_blank">Open</a></td></tr>`).join("")}</tbody></table></div></div>`;
-    }
-
-    function renderUpload(main) {
-      main.innerHTML = `<div class="panel"><h2>⬆️ Upload Video Recording</h2>
-        <div class="grid-2">
-          <select id="ub" class="field">${batches.map(b => `<option value="${b.id}">${b.title}</option>`).join("")}</select>
-          <input id="ut" class="field" placeholder="Lecture Title" />
-          <input id="uu" class="field span-2" placeholder="YouTube URL or ID" />
-          <input id="uf" type="file" accept="video/*" class="field span-2" />
-        </div>
-        <button class="btn btn-primary" style="margin-top:10px;" onclick="uploadVid()">Upload Recording</button></div>`;
-    }
-    function uploadVid() {
-      const b = batches.find(x => x.id === document.getElementById("ub").value);
-      const t = document.getElementById("ut").value.trim() || "Recorded Session";
-      const file = document.getElementById("uf").files[0];
-      const id = "v-" + Date.now();
-      if (file) { localVideoUrls[id] = URL.createObjectURL(file); b.lectures.push({ id, title: t + " (Local)", dur: "File", kind: "local" }); }
-      else { const m = (document.getElementById("uu").value || "").match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/); b.lectures.push({ id, title: t, dur: "45m", ytId: m ? m[1] : "dQw4w9WgXcQ", kind: "yt" }); }
-      save(); alert("Added to batch!");
-    }
-
     function renderDoubts(main) {
       const canAsk = session.role === "student";
       const canReply = session.role === "teacher" || session.role === "support";
       main.innerHTML = `<div class="panel"><h2>❓ Doubt Sessions</h2>
         ${canAsk ? `<div class="grid-2"><input id="dq" class="field span-2" placeholder="Ask your doubt..." /></div><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="doubts.unshift({id:'d'+Date.now(),student:session.name,batch:'Class 10',question:document.getElementById('dq').value,reply:''});save();render();">Post</button>` : ""}
-        ${doubts.map(d => `<div class="card" style="margin-top:10px;"><strong>${d.student} • ${d.batch}</strong><p>${d.question}</p><small style="color:var(--pw-teal);">Reply: ${d.reply || "Pending"}</small>
-          ${canReply ? `<div style="display:flex;gap:6px;"><input id="r-${d.id}" class="field" value="${d.reply || ""}" /><button class="btn btn-teal btn-sm" onclick="doubts.find(x=>x.id==='${d.id}').reply=document.getElementById('r-${d.id}').value;save();render();">Save</button></div>` : ""}
+        ${doubts.map(d => `<div class="card" style="padding:12px;margin-top:10px;"><strong>${d.student} • ${d.batch}</strong><p>${d.question}</p><small style="color:var(--pw-teal);">Reply: ${d.reply || "Pending"}</small>
+          ${canReply ? `<div style="display:flex;gap:6px;margin-top:6px;"><input id="r-${d.id}" class="field" value="${d.reply || ""}" /><button class="btn btn-teal btn-sm" onclick="doubts.find(x=>x.id==='${d.id}').reply=document.getElementById('r-${d.id}').value;save();render();">Save</button></div>` : ""}
         </div>`).join("")}</div>`;
     }
 
-    let qi = 0, qs = 0;
     function renderQuiz(main) {
-      if (qi >= QUIZ.length) { if (qs > bestScore) { bestScore = qs; localStorage.setItem("ar5_best", String(bestScore)); } main.innerHTML = `<div class="panel"><h2>📝 Score: ${qs}/${QUIZ.length}</h2><button class="btn btn-primary" onclick="qi=0;qs=0;render();">Retry</button></div>`; return; }
+      if (qi >= QUIZ.length) { if (qs > bestScore) { bestScore = qs; localStorage.setItem("ar_m_best", String(bestScore)); } main.innerHTML = `<div class="panel"><h2>📝 Score: ${qs}/${QUIZ.length}</h2><button class="btn btn-primary" onclick="qi=0;qs=0;render();">Retry</button></div>`; return; }
       const item = QUIZ[qi];
       main.innerHTML = `<div class="panel"><h3>${item.q}</h3>${item.opts.map((o, i) => `<button class="opt" onclick="if(${i}===${item.ans})qs++;qi++;render();">${o}</button>`).join("")}</div>`;
     }
@@ -484,39 +650,60 @@
 
     function renderDiagnostics(main) {
       main.innerHTML = `<div class="panel"><h2>🛠️ Video Link Diagnostics</h2><div class="table-wrap"><table><thead><tr><th>Batch</th><th>Lecture</th><th>Source</th></tr></thead><tbody>
-        ${batches.flatMap(b => b.lectures.map(l => `<tr><td>${b.title}</td><td>${l.title}</td><td><span class="badge b-ok">${l.kind || "yt"}</span></td></tr>`)).join("")}
+        ${batches.flatMap(b => b.lectures.map(l => `<tr><td>${b.title}</td><td>${l.title}</td><td><span class="badge b-ok">${l.kind || "yt-unlisted"}</span></td></tr>`)).join("")}
       </tbody></table></div></div>`;
     }
 
     function renderBackup(main) {
       main.innerHTML = `<div class="panel"><h2>💾 Backup &amp; Reset</h2>
-        <button class="btn btn-danger btn-sm" onclick="localStorage.clear();location.reload();">Clear All Local Data</button></div>`;
+        <button class="btn btn-danger btn-sm" onclick="Object.keys(localStorage).filter(k=>k.startsWith('ar_m_')).forEach(k=>localStorage.removeItem(k));location.reload();">Reset Portal Data</button></div>`;
     }
 
     function openPlayer(bId, lId) {
-      const b = batches.find(x => x.id === bId), l = b.lectures.find(x => x.id === lId);
+      const b = batches.find(x => x.id === bId) || batches[0];
+      const l = b.lectures.find(x => x.id === lId) || b.lectures[0];
+      if (!l) return;
       if (!watched.includes(l.id)) { watched.push(l.id); save(); }
+      const media = l.kind === "local" && localVideoUrls[l.id]
+        ? `<video controls src="${localVideoUrls[l.id]}"></video>`
+        : `<iframe src="https://www.youtube.com/embed/${l.ytId || "dQw4w9WgXcQ"}" allowfullscreen></iframe>`;
       document.getElementById("modal-box").className = "modal wide";
       document.getElementById("modal-box").innerHTML = `
         <button class="close-btn" style="position:absolute;top:14px;right:16px;" onclick="closeModal()">&times;</button>
-        <h3>${l.title}</h3>
-        <div class="video-box">${l.kind === "local" && localVideoUrls[l.id] ? `<video controls src="${localVideoUrls[l.id]}"></video>` : `<iframe src="https://www.youtube.com/embed/${l.ytId || "dQw4w9WgXcQ"}" allowfullscreen></iframe>`}</div>`;
+        <h3>${b.title} — ${l.title}</h3>
+        <div class="player-layout">
+          <div>
+            <div class="video-box">${media}</div>
+            <textarea class="field" rows="3" style="margin-top:10px;" placeholder="Lecture notes & timestamps..." oninput="lecNotes['${l.id}']=this.value;save();">${lecNotes[l.id] || ""}</textarea>
+          </div>
+          <div class="playlist">
+            ${b.lectures.map(x => `<button class="play-item ${x.id === l.id ? "active" : ""}" onclick="openPlayer('${b.id}','${x.id}')">${watched.includes(x.id) ? "✅" : "▶"} ${x.title}</button>`).join("")}
+          </div>
+        </div>`;
       document.getElementById("modal-overlay").classList.add("open");
     }
 
     function openCart() {
       const items = cart.map(id => batches.find(b => b.id === id)).filter(Boolean);
-      const total = items.reduce((s, b) => s + b.fee, 0);
+      const sub = items.reduce((s, b) => s + b.fee, 0);
+      const disc = Math.round(sub * (promo ? PROMOS[promo] : 0));
+      const total = Math.max(0, sub - disc);
       document.getElementById("drawer-box").innerHTML = `
         <div class="drawer-head"><h3>🛒 Cart (${items.length})</h3><button class="close-btn" onclick="closeCart()">&times;</button></div>
-        <div class="drawer-body">${items.map(b => `<div class="card"><strong>${b.title}</strong><span>₹${b.fee}</span></div>`).join("") || "<p>Empty</p>"}</div>
+        <div class="drawer-body">
+          ${items.map(b => `<div class="card" style="padding:10px;margin-bottom:8px;flex-direction:row;justify-content:space-between;align-items:center;"><div><strong>${b.title}</strong><br><small style="color:var(--muted);">₹${b.fee}</small></div><button class="btn btn-ghost btn-sm" onclick="cart=cart.filter(x=>x!=='${b.id}');save();openCart();">Remove</button></div>`).join("") || "<p>Empty</p>"}
+          <div class="card" style="padding:12px;">
+            <div style="display:flex;gap:6px;"><input id="pc" class="field" placeholder="AR20 or NET10" value="${promo || ""}" /><button class="btn btn-ghost btn-sm" onclick="const k=(document.getElementById('pc').value||'').toUpperCase();if(!PROMOS[k])return alert('Use AR20 or NET10');promo=k;openCart();">Apply</button></div>
+            <div style="margin-top:10px;font-weight:800;display:flex;justify-content:space-between;"><span>Total</span><span>₹${total}</span></div>
+          </div>
+        </div>
         <div class="drawer-foot"><button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="itemsEnroll(${total})">Confirm ₹${total} on WhatsApp</button></div>`;
       document.getElementById("drawer-overlay").classList.add("open");
     }
     function itemsEnroll(total) {
       cart.forEach(id => { if (!enrolled.includes(id)) enrolled.push(id); });
       const names = cart.map(id => batches.find(b => b.id === id)?.title).filter(Boolean);
-      cart = []; save(); closeCart(); render();
+      cart = []; promo = null; save(); closeCart(); render();
       window.open(`https://wa.me/${cfg.wa}?text=${encodeURIComponent(`Enrollment: ${names.join(", ")} | Total: ₹${total} | UPI: ${cfg.upi}`)}`, "_blank");
     }
 
