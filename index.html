@@ -3,45 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A R CLASSES – Dedicated Video, Unlisted YouTube &amp; Drive Notes Portal</title>
+  <title>A R CLASSES – Innovative 5-Role Maths Academy</title>
   <style>
     :root {
       --pw-indigo: #5a4bda;
       --pw-indigo-dark: #3f31b5;
       --pw-violet: #7c3aed;
+      --pw-cyan: #06b6d4;
       --pw-gold: #ffb703;
       --pw-teal: #0d9488;
       --pw-red: #dc2626;
-      --bg: #f4f6fc;
-      --surface: #ffffff;
-      --surface-2: #f8f9fe;
+      --bg: #f3f6fd;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-2: #f7f9ff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --shadow: 0 10px 28px rgba(30, 27, 75, 0.08);
+      --shadow: 0 14px 34px rgba(30, 27, 75, 0.09);
     }
     body.dark {
-      --bg: #090e1c;
-      --surface: #111930;
-      --surface-2: #192444;
+      --bg: #070c1a;
+      --surface: rgba(17, 25, 48, 0.92);
+      --surface-solid: #111930;
+      --surface-2: #182342;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: #26355c;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 64px; transition: background 0.2s, color 0.2s; }
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(90, 75, 218, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.12), transparent 34%),
+        var(--bg);
+      color: var(--text); padding-bottom: 64px; transition: background 0.2s, color 0.2s;
+    }
 
     .announce {
-      background: linear-gradient(90deg, #1e1b4b, var(--pw-indigo), var(--pw-violet));
+      background: linear-gradient(90deg, #1b1744, var(--pw-indigo), var(--pw-violet));
       color: #fff; font-size: 0.8rem; font-weight: 600; padding: 7px 14px;
-      display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+      display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
     }
     .announce a { color: var(--pw-gold); text-decoration: none; font-weight: 800; }
 
     header {
       position: sticky; top: 0; z-index: 120;
-      background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+      background: var(--surface); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
     }
     .nav-wrap {
       max-width: 1380px; margin: 0 auto; padding: 11px 16px;
@@ -49,20 +59,22 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand-badge {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--pw-indigo), var(--pw-violet));
-      color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 1.05rem;
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--pw-indigo), var(--pw-cyan));
+      color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 1.08rem;
+      box-shadow: 0 8px 20px rgba(90, 75, 218, 0.35);
     }
-    .brand-name { font-size: 1.22rem; font-weight: 900; letter-spacing: -0.4px; }
+    .brand-name { font-size: 1.24rem; font-weight: 900; letter-spacing: -0.4px; }
     .brand-tag { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
 
     .actions { margin-left: auto; display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     .btn {
       border: none; border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 0.8rem;
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      transition: transform 0.14s, opacity 0.14s;
     }
-    .btn-primary { background: var(--pw-indigo); color: #fff; }
-    .btn-primary:hover { background: var(--pw-indigo-dark); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--pw-indigo), var(--pw-violet)); color: #fff; }
     .btn-gold { background: var(--pw-gold); color: #0f172a; }
     .btn-teal { background: var(--pw-teal); color: #fff; }
     .btn-danger { background: var(--pw-red); color: #fff; }
@@ -71,38 +83,54 @@
 
     .app { max-width: 1380px; margin: 0 auto; padding: 18px 16px; display: grid; grid-template-columns: 255px 1fr; gap: 18px; align-items: start; }
     .sidebar {
-      position: sticky; top: 76px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow);
+      position: sticky; top: 78px; background: var(--surface-solid); border: 1px solid var(--border);
+      border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow);
     }
     .role-banner {
-      padding: 9px 11px; border-radius: 10px; background: rgba(90,75,218,0.1);
-      color: var(--pw-indigo); font-size: 0.76rem; font-weight: 800; margin-bottom: 6px; text-transform: uppercase;
+      padding: 9px 11px; border-radius: 11px; background: rgba(90,75,218,0.12);
+      color: var(--pw-indigo); font-size: 0.75rem; font-weight: 900; margin-bottom: 6px; text-transform: uppercase;
     }
-    body.dark .role-banner { color: #a5b4fc; background: rgba(90,75,218,0.22); }
+    body.dark .role-banner { color: #a5b4fc; background: rgba(90,75,218,0.24); }
     .side-btn {
       width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
       padding: 9px 12px; border-radius: 10px; font-weight: 700; font-size: 0.83rem; cursor: pointer;
     }
-    .side-btn.active { background: var(--pw-indigo); color: #fff; }
+    .side-btn.active { background: linear-gradient(135deg, var(--pw-indigo), var(--pw-violet)); color: #fff; }
 
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
-    .gate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
-    .gate-card {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
-      display: flex; flex-direction: column; gap: 8px;
+    .panel { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: var(--shadow); }
+    .aurora-hero {
+      background: linear-gradient(125deg, #1b1744 0%, var(--pw-indigo) 52%, #0e7490 100%);
+      color: #fff; border-radius: 18px; padding: 24px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center;
     }
-    .gate-card small { color: var(--muted); font-size: 0.78rem; }
+    .aurora-hero h1 { font-size: 1.75rem; line-height: 1.15; margin-bottom: 6px; }
+    .aurora-hero p { opacity: 0.92; font-size: 0.9rem; max-width: 640px; }
 
-    .filters { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+    .gate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 11px; margin: 14px 0 18px; }
+    .gate-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .gate-card small { color: var(--muted); font-size: 0.77rem; }
+
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+    .search-in {
+      flex: 1; min-width: 210px; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 0.86rem;
+    }
     .chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .chip.active { background: var(--pw-indigo); border-color: var(--pw-indigo); color: #fff; }
 
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 14px; margin-top: 12px; }
-    .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin-top: 12px; }
+    .card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.16s, box-shadow 0.16s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
     .card-top { padding: 14px 16px; color: #fff; background: linear-gradient(135deg, #3730a3, #6d28d9); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .card-top.comp { background: linear-gradient(135deg, #0f766e, #2563eb); }
-    .pill { background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; }
-    .card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-top.comp { background: linear-gradient(135deg, #0f766e, #0284c7); }
+    .pill { background: rgba(255,255,255,0.2); padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; }
+    .card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
     .lec-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 0.8rem; }
     .lec-row:last-child { border-bottom: none; }
     .lec-btn { background: none; border: none; color: var(--pw-indigo); font-weight: 700; text-align: left; cursor: pointer; }
@@ -127,14 +155,15 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .span-2 { grid-column: 1 / -1; }
     .field { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 0.86rem; }
+    .receipt-box { background: var(--surface-2); border: 1px dashed var(--pw-indigo); border-radius: 14px; padding: 14px; margin-top: 14px; font-size: 0.85rem; }
 
     .overlay { display: none; position: fixed; inset: 0; background: rgba(6,10,24,0.72); z-index: 250; justify-content: center; align-items: center; padding: 14px; }
     .overlay.drawer { justify-content: flex-end; padding: 0; }
     .overlay.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; padding: 20px; position: relative; }
+    .modal { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; padding: 20px; position: relative; }
     .modal.wide { max-width: 960px; }
     .drawer-panel { background: var(--bg); width: 100%; max-width: 420px; height: 100%; display: flex; flex-direction: column; border-left: 1px solid var(--border); }
-    .drawer-head, .drawer-foot { background: var(--surface); padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-head, .drawer-foot { background: var(--surface-solid); padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     .drawer-foot { border-top: 1px solid var(--border); border-bottom: none; display: block; }
     .drawer-body { flex: 1; overflow-y: auto; padding: 14px; }
     .close-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; width: 32px; height: 32px; font-size: 1.15rem; cursor: pointer; }
@@ -143,7 +172,7 @@
     .video-box { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; }
     .video-box iframe, .video-box video { width: 100%; height: 100%; border: 0; }
     .playlist { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; max-height: 360px; overflow-y: auto; }
-    .play-item { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 8px 10px; margin-bottom: 7px; cursor: pointer; font-size: 0.81rem; font-weight: 700; }
+    .play-item { width: 100%; text-align: left; background: var(--surface-solid); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 8px 10px; margin-bottom: 7px; cursor: pointer; font-size: 0.81rem; font-weight: 700; }
     .play-item.active { border-color: var(--pw-indigo); background: rgba(90,75,218,0.12); }
 
     .opt { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-top: 7px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-weight: 600; }
@@ -161,7 +190,7 @@
 <body>
 
   <div class="announce">
-    <span>🎓 <strong>A R CLASSES</strong> • Dedicated Video, Unlisted YouTube &amp; Drive Notes Portal</span>
+    <span>🎓 <strong>A R CLASSES</strong> • All 8 Batches + Student Enrollment Portal</span>
     <span>WhatsApp &amp; Payment: <a href="https://wa.me/918951732203" target="_blank">+91 8951732203</a></span>
     <span>Promos: <b>AR20</b> (20% OFF) • <b>NET10</b> (10% OFF)</span>
   </div>
@@ -215,11 +244,13 @@
     const ROLE_TABS = {
       student: [
         { id: "batches", label: "📚 All 8 Batches" },
+        { id: "enrollment", label: "✍️ Student Enrollment" },
         { id: "watch_videos", label: "🎬 Watch Videos" },
         { id: "student_notes", label: "📁 Google Drive Notes" },
         { id: "syllabus", label: "📑 Syllabus" },
         { id: "doubts", label: "❓ Doubt Sessions" },
         { id: "quiz", label: "📝 DPP Quiz" },
+        { id: "planner", label: "⏱️ Study Planner" },
         { id: "progress", label: "📊 Progress Report" }
       ],
       teacher: [
@@ -240,6 +271,7 @@
       ],
       admin: [
         { id: "batches_admin", label: "📚 Batches & Fees" },
+        { id: "enrollment", label: "✍️ Admissions Log" },
         { id: "teachers", label: "👨‍🏫 Teachers List" },
         { id: "students", label: "🧑‍🎓 Students List" },
         { id: "payments", label: "💳 Payment Links" },
@@ -285,12 +317,17 @@
       { id: "s2", name: "Sneha Patil", batch: "NET / JRF", phone: "9845000002" },
       { id: "s3", name: "Kiran Gowda", batch: "KSET", phone: "9845000003" }
     ];
+    let admissions = JSON.parse(localStorage.getItem("ar_m_admissions") || "[]");
     let syllabus = JSON.parse(localStorage.getItem("ar_m_syllabus") || "null") || [{ id: "sy1", batch: "Class 10", title: "Class 10 Maths Syllabus", url: "https://drive.google.com/" }];
     let driveNotes = JSON.parse(localStorage.getItem("ar_m_notes") || "null") || [
       { id: "n1", batchId: "cls10", batch: "Board Achievers – Class 10", title: "Quadratic Equations Notes (Drive)", url: "https://drive.google.com/", updated: "2027-01-01" },
       { id: "n2", batchId: "net", batch: "CSIR-NET & JRF Maths", title: "Real Analysis Metric Spaces PDF", url: "https://drive.google.com/", updated: "2027-01-01" }
     ];
     let doubts = JSON.parse(localStorage.getItem("ar_m_doubts") || "null") || [{ id: "d1", student: "Rohan Kulkarni", batch: "Class 10", question: "Discriminant sign meaning?", reply: "Δ > 0 gives two distinct real roots." }];
+    let tasks = JSON.parse(localStorage.getItem("ar_m_tasks") || "null") || [
+      { id: "tk1", text: "Solve 15 PYQs on Eigenvalues", done: false },
+      { id: "tk2", text: "Revise Definite Integrals formula sheet", done: true }
+    ];
     let attendance = JSON.parse(localStorage.getItem("ar_m_att") || "{}");
     let watched = JSON.parse(localStorage.getItem("ar_m_watched") || "[]");
     let enrolled = JSON.parse(localStorage.getItem("ar_m_enrolled") || '["cls8"]');
@@ -299,7 +336,7 @@
     let bestScore = Number(localStorage.getItem("ar_m_best") || "0");
     let session = JSON.parse(localStorage.getItem("ar_m_session") || "null");
 
-    let activeTab = "", activeTrack = "All", studentBatchFilter = "All", promo = null, qi = 0, qs = 0;
+    let activeTab = "", activeTrack = "All", searchQuery = "", studentBatchFilter = "All", enrollSelectedBatch = "cls10", lastReceipt = null, promo = null, qi = 0, qs = 0;
     const localVideoUrls = {};
 
     if (localStorage.getItem("ar_m_dark") === "1") { document.body.classList.add("dark"); document.getElementById("theme-btn").innerText = "☀️"; }
@@ -310,9 +347,11 @@
       localStorage.setItem("ar_m_batches", JSON.stringify(batches));
       localStorage.setItem("ar_m_teachers", JSON.stringify(teachers));
       localStorage.setItem("ar_m_students", JSON.stringify(students));
+      localStorage.setItem("ar_m_admissions", JSON.stringify(admissions));
       localStorage.setItem("ar_m_syllabus", JSON.stringify(syllabus));
       localStorage.setItem("ar_m_notes", JSON.stringify(driveNotes));
       localStorage.setItem("ar_m_doubts", JSON.stringify(doubts));
+      localStorage.setItem("ar_m_tasks", JSON.stringify(tasks));
       localStorage.setItem("ar_m_att", JSON.stringify(attendance));
       localStorage.setItem("ar_m_watched", JSON.stringify(watched));
       localStorage.setItem("ar_m_enrolled", JSON.stringify(enrolled));
@@ -327,12 +366,10 @@
       if (m) return m[1];
       return /^[A-Za-z0-9_-]{11}$/.test(s) ? s : "";
     }
-
     function normalizeDriveUrl(raw) {
       const s = (raw || "").trim();
       if (!s) return "";
-      if (/^https?:\/\//i.test(s)) return s;
-      return "https://drive.google.com/drive/folders/" + encodeURIComponent(s);
+      return /^https?:\/\//i.test(s) ? s : "https://drive.google.com/drive/folders/" + encodeURIComponent(s);
     }
 
     function openLoginModal(role) {
@@ -361,6 +398,33 @@
     function logout() { session = null; activeTab = ""; save(); closeCart(); render(); }
     function canAccessTab(id) { return session && (ROLE_TABS[session.role] || []).some(t => t.id === id); }
 
+    function batchCardsHtml(list, allowEnroll) {
+      return `<div class="cards">${list.map(b => {
+        const off = b.mrp ? Math.round(((b.mrp - b.fee) / b.mrp) * 100) : 35;
+        const isEnr = enrolled.includes(b.id);
+        return `
+          <div class="card">
+            <div class="card-top ${b.track === "Competitive" ? "comp" : ""}">
+              <div><span class="pill">${b.level}</span><h3 style="margin-top:6px;">${b.title}</h3></div>
+              <span class="pill">${isEnr ? "ENROLLED" : off + "% OFF"}</span>
+            </div>
+            <div class="card-body">
+              <small style="color:var(--muted);">👨‍🏫 ${b.teacher} • ${b.lectures.length} lectures • ⏳ ${b.validity}</small>
+              ${b.lectures.map(l => `<div class="lec-row"><span style="font-weight:700;">▶ ${l.title}</span><small style="color:var(--muted);">${l.dur}</small></div>`).join("")}
+              <div class="card-foot">
+                <div><strong>₹${b.fee}</strong><span class="strike">₹${b.mrp || b.fee + 600}</span></div>
+                ${allowEnroll
+                  ? (isEnr
+                      ? `<button class="btn btn-teal btn-sm" onclick="studentBatchFilter='${b.id}';activeTab='watch_videos';render();">Watch</button>`
+                      : `<button class="btn btn-primary btn-sm" onclick="enrollSelectedBatch='${b.id}';activeTab='enrollment';render();">Enroll Now</button>`)
+                  : `<button class="btn btn-ghost btn-sm" onclick="openLoginModal('student')">Student Login</button>`
+                }
+              </div>
+            </div>
+          </div>`;
+      }).join("")}</div>`;
+    }
+
     function render() {
       const badge = document.getElementById("session-badge");
       const lo = document.getElementById("logout-btn");
@@ -369,11 +433,20 @@
 
       if (!session) {
         badge.style.display = lo.style.display = cb.style.display = "none";
-        document.getElementById("sidebar").innerHTML = `<div class="role-banner">Locked • Sign In</div><p style="font-size:0.8rem;color:var(--muted);">Select any role above to open its isolated portal.</p>`;
+        document.getElementById("sidebar").innerHTML = `<div class="role-banner">Locked • Sign In</div><p style="font-size:0.8rem;color:var(--muted);">All ${batches.length} batches are visible below. Login to your role for isolated tools.</p>`;
+        const visibleBatches = batches.filter(b =>
+          (activeTrack === "All" || b.track === activeTrack) &&
+          (!searchQuery || b.title.toLowerCase().includes(searchQuery) || b.level.toLowerCase().includes(searchQuery))
+        );
         document.getElementById("main-view").innerHTML = `
           <div class="panel">
-            <h2>Select Your Separate Login Portal</h2>
-            <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Teachers have separate portals for <b>Video Uploads</b>, <b>YouTube Unlisted Links</b>, and <b>Google Drive Notes</b>; Students have dedicated <b>Watch Videos</b> and <b>Google Drive Notes</b> tabs across all ${batches.length} batches.</p>
+            <div class="aurora-hero">
+              <div>
+                <h1>A R CLASSES — Mathematics Academy</h1>
+                <p>Classes 8–12, JEE Advanced, CSIR-NET, JRF &amp; KSET. Separate, strictly isolated portals for Student, Teacher, Parent, Admin, and Technical Support.</p>
+              </div>
+              <a class="btn btn-gold" href="https://wa.me/${cfg.wa}" target="_blank">💬 WhatsApp ${cfg.phone}</a>
+            </div>
             <div class="gate-grid">
               ${Object.entries(CREDENTIALS).map(([k, v]) => `
                 <div class="gate-card">
@@ -382,6 +455,12 @@
                   <button class="btn btn-primary btn-sm" onclick="openLoginModal('${k}')">Login as ${k.toUpperCase()}</button>
                 </div>`).join("")}
             </div>
+            <h3 style="margin-top:8px;">All Batches Showcase (${visibleBatches.length} / ${batches.length})</h3>
+            <div class="toolbar">
+              <input class="search-in" placeholder="Search Class 8–12, JEE, NET, KSET..." value="${searchQuery}" oninput="searchQuery=this.value.trim().toLowerCase();render();" />
+              ${TRACKS.map(t => `<button class="chip ${t === activeTrack ? "active" : ""}" onclick="activeTrack='${t}';render();">${t}</button>`).join("")}
+            </div>
+            ${batchCardsHtml(visibleBatches, false)}
           </div>`;
         return;
       }
@@ -399,6 +478,7 @@
 
       const main = document.getElementById("main-view");
       if (activeTab === "batches") return renderStudentBatches(main);
+      if (activeTab === "enrollment") return renderEnrollmentPortal(main);
       if (activeTab === "watch_videos") return renderStudentWatchVideos(main);
       if (activeTab === "student_notes") return renderStudentDriveNotes(main);
       if (activeTab === "upload_videos") return renderTeacherUploadVideos(main);
@@ -410,6 +490,7 @@
       if (activeTab === "syllabus") return renderSyllabus(main);
       if (activeTab === "doubts") return renderDoubts(main);
       if (activeTab === "quiz") return renderQuiz(main);
+      if (activeTab === "planner") return renderPlanner(main);
       if (activeTab === "payments") return renderPayments(main);
       if (activeTab === "teachers") return renderTeachers(main);
       if (activeTab === "students") return renderStudents(main);
@@ -418,171 +499,174 @@
       if (activeTab === "backup") return renderBackup(main);
     }
 
-    // TEACHER: Separate Upload Videos Portal (all 8 batches)
-    function renderTeacherUploadVideos(main) {
-      main.innerHTML = `<div class="panel">
-        <h2>⬆️ Upload Videos Portal (All Batches)</h2>
-        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Upload recorded <b>.mp4 / .webm</b> files directly to any batch in A R CLASSES (active in current browser session).</p>
-        <div class="grid-2">
-          <select id="uv-batch" class="field">${batches.map(b => `<option value="${b.id}">${b.title} (${b.level})</option>`).join("")}</select>
-          <input id="uv-dur" class="field" placeholder="Duration (e.g. 50m)" value="50m" />
-          <input id="uv-title" class="field span-2" placeholder="Lecture / Recording Title" />
-          <input id="uv-file" type="file" accept="video/*" class="field span-2" />
+    function renderStudentBatches(main) {
+      const list = batches.filter(b =>
+        (activeTrack === "All" || b.track === activeTrack) &&
+        (!searchQuery || b.title.toLowerCase().includes(searchQuery) || b.level.toLowerCase().includes(searchQuery))
+      );
+      main.innerHTML = `<div class="panel"><h2>📚 All Batches (${list.length} / ${batches.length})</h2>
+        <div class="toolbar">
+          <input class="search-in" placeholder="Search batches..." value="${searchQuery}" oninput="searchQuery=this.value.trim().toLowerCase();render();" />
+          ${TRACKS.map(t => `<button class="chip ${t === activeTrack ? "active" : ""}" onclick="activeTrack='${t}';render();">${t}</button>`).join("")}
         </div>
-        <button class="btn btn-primary" style="margin-top:10px;" onclick="uploadLocalBatchVideo()">⬆️ Upload Video to Selected Batch</button>
-        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Uploaded Session Lectures</th></tr></thead><tbody>
-          ${batches.map(b => {
-            const localOnes = b.lectures.filter(l => l.kind === "local");
-            return `<tr><td><strong>${b.title}</strong></td><td>${localOnes.length ? localOnes.map(l => `<span class="badge b-ok" style="margin-right:4px;">${l.title}</span>`).join("") : `<span style="color:var(--muted);">No local file uploaded yet</span>`}</td></tr>`;
-          }).join("")}
-        </tbody></table></div>
+        ${batchCardsHtml(list, true)}
       </div>`;
     }
 
+    // SEPARATE STUDENT ENROLLMENT PORTAL (and Admin Admissions Log)
+    function renderEnrollmentPortal(main) {
+      const isAdminView = session.role === "admin";
+      if (isAdminView) {
+        main.innerHTML = `<div class="panel"><h2>✍️ Student Admissions Log (Admin)</h2>
+          <div class="table-wrap"><table><thead><tr><th>Admission ID</th><th>Student</th><th>Phone</th><th>Batch</th><th>Net Fee</th><th>Date</th></tr></thead><tbody>
+            ${admissions.length ? admissions.map(a => `<tr><td><code>${a.id}</code></td><td><strong>${a.name}</strong></td><td>${a.phone}</td><td>${a.batchTitle}</td><td>₹${a.netFee}</td><td>${a.date}</td></tr>`).join("") : `<tr><td colspan="6" style="color:var(--muted);">No admissions submitted yet.</td></tr>`}
+          </tbody></table></div></div>`;
+        return;
+      }
+
+      const sel = batches.find(b => b.id === enrollSelectedBatch) || batches[0];
+      const disc = Math.round(sel.fee * (promo ? PROMOS[promo] : 0));
+      const netFee = Math.max(0, sel.fee - disc);
+
+      main.innerHTML = `<div class="panel">
+        <h2>✍️ Separate Student Enrollment Portal</h2>
+        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Register for any A R CLASSES batch, apply promo codes (<b>AR20</b> / <b>NET10</b>), generate an admission receipt, and confirm on WhatsApp (<b>+91 ${cfg.phone}</b>).</p>
+        <div class="grid-2">
+          <input id="en-name" class="field" placeholder="Student Full Name *" value="${session.name}" />
+          <input id="en-phone" class="field" placeholder="WhatsApp Number *" value="9845000001" />
+          <input id="en-email" class="field" placeholder="Email Address" />
+          <input id="en-city" class="field" placeholder="City / State &amp; Target Year (e.g. 2027)" />
+          <select id="en-batch" class="field span-2" onchange="enrollSelectedBatch=this.value;render();">
+            ${batches.map(b => `<option value="${b.id}" ${b.id === sel.id ? "selected" : ""}>${b.title} (${b.level}) – ₹${b.fee}</option>`).join("")}
+          </select>
+          <input id="en-promo" class="field" placeholder="Promo Code (AR20 or NET10)" value="${promo || ""}" />
+          <button class="btn btn-ghost" onclick="const k=(document.getElementById('en-promo').value||'').trim().toUpperCase();if(!PROMOS[k])return alert('Use AR20 or NET10.');promo=k;render();">Apply Promo Code</button>
+        </div>
+        <div class="receipt-box">
+          <div><strong>Selected Batch:</strong> ${sel.title} • <strong>Base Fee:</strong> ₹${sel.fee} ${promo ? `• <strong>Discount (${promo}):</strong> −₹${disc}` : ""} • <strong>Net Payable:</strong> ₹${netFee}</div>
+          <div style="margin-top:6px;"><strong>UPI ID:</strong> <code>${cfg.upi}</code> <button class="btn btn-ghost btn-sm" onclick="navigator.clipboard?.writeText('${cfg.upi}');alert('UPI copied!')">Copy UPI</button></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn btn-primary" onclick="submitAdmission(${netFee})">Complete Enrollment &amp; Generate Receipt</button>
+          <a class="btn btn-teal" href="${cfg.payLink}" target="_blank">Open Payment Link</a>
+        </div>
+        ${lastReceipt ? `<div class="receipt-box" style="border-style:solid;border-color:var(--pw-teal);">
+          <strong>✅ Admission Receipt Generated</strong><br>
+          ID: <code>${lastReceipt.id}</code> • Student: <strong>${lastReceipt.name}</strong> • Batch: ${lastReceipt.batchTitle} • Fee: ₹${lastReceipt.netFee}
+        </div>` : ""}
+      </div>`;
+    }
+
+    function submitAdmission(netFee) {
+      const name = document.getElementById("en-name").value.trim();
+      const phone = document.getElementById("en-phone").value.trim();
+      if (!name || !phone) return alert("Please enter Student Name and WhatsApp Number.");
+      const sel = batches.find(b => b.id === enrollSelectedBatch) || batches[0];
+      const rec = {
+        id: "ARC-" + String(Date.now()).slice(-6),
+        name, phone,
+        email: document.getElementById("en-email").value.trim() || "-",
+        city: document.getElementById("en-city").value.trim() || "-",
+        batchId: sel.id, batchTitle: sel.title, netFee,
+        date: new Date().toISOString().slice(0, 10)
+      };
+      admissions.unshift(rec);
+      lastReceipt = rec;
+      if (!enrolled.includes(sel.id)) enrolled.push(sel.id);
+      if (!students.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+        students.push({ id: "s-" + Date.now(), name, phone, batch: sel.level });
+      }
+      save(); render();
+      const msg = `*${cfg.academy} – New Enrollment*\nAdmission ID: ${rec.id}\nStudent: ${name}\nPhone: ${phone}\nBatch: ${sel.title}\nNet Fee: ₹${netFee}\nUPI: ${cfg.upi}`;
+      window.open(`https://wa.me/${cfg.wa}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function renderPlanner(main) {
+      const done = tasks.filter(t => t.done).length;
+      main.innerHTML = `<div class="panel"><h2>⏱️ Student Study Planner</h2>
+        <div class="kpis"><div class="kpi"><small>Tasks Completed</small><strong>${done} / ${tasks.length}</strong></div></div>
+        <div class="toolbar"><input id="tk-in" class="search-in" placeholder="Add target (e.g. Revise Real Analysis sequences)" /><button class="btn btn-primary btn-sm" onclick="const v=document.getElementById('tk-in').value.trim();if(!v)return;tasks.unshift({id:'tk'+Date.now(),text:v,done:false});save();render();">+ Add</button></div>
+        ${tasks.map(t => `<div class="lec-row"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;"><input type="checkbox" ${t.done ? "checked" : ""} onchange="tasks.find(x=>x.id==='${t.id}').done=this.checked;save();render();" /><span style="${t.done ? "text-decoration:line-through;color:var(--muted);" : ""}">${t.text}</span></label><button class="btn btn-ghost btn-sm" onclick="tasks=tasks.filter(x=>x.id!=='${t.id}');save();render();">✕</button></div>`).join("")}
+      </div>`;
+    }
+
+    function renderTeacherUploadVideos(main) {
+      main.innerHTML = `<div class="panel"><h2>⬆️ Upload Videos Portal (All Batches)</h2>
+        <div class="grid-2">
+          <select id="uv-batch" class="field">${batches.map(b => `<option value="${b.id}">${b.title} (${b.level})</option>`).join("")}</select>
+          <input id="uv-dur" class="field" value="50m" />
+          <input id="uv-title" class="field span-2" placeholder="Lecture Title" />
+          <input id="uv-file" type="file" accept="video/*" class="field span-2" />
+        </div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="uploadLocalBatchVideo()">⬆️ Upload Video</button></div>`;
+    }
     function uploadLocalBatchVideo() {
       const b = batches.find(x => x.id === document.getElementById("uv-batch").value);
       const title = document.getElementById("uv-title").value.trim();
-      const dur = document.getElementById("uv-dur").value.trim() || "45m";
       const file = document.getElementById("uv-file").files[0];
-      if (!title || !file) return alert("Enter a lecture title and choose a video file.");
+      if (!title || !file) return alert("Enter title and choose video file.");
       const id = "loc-" + Date.now();
       localVideoUrls[id] = URL.createObjectURL(file);
-      b.lectures.push({ id, title: `${title} [Uploaded Video]`, dur, kind: "local" });
-      save(); alert(`Uploaded "${title}" to ${b.title}.`); render();
+      b.lectures.push({ id, title: `${title} [Uploaded Video]`, dur: document.getElementById("uv-dur").value.trim() || "45m", kind: "local" });
+      save(); alert("Uploaded!"); render();
     }
 
-    // TEACHER: Separate YouTube Unlisted Link Portal
     function renderTeacherYtUnlisted(main) {
-      main.innerHTML = `<div class="panel">
-        <h2>▶️ YouTube Unlisted Link Portal</h2>
-        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Attach <b>Unlisted YouTube</b> watch/share links or 11-character video IDs to any batch.</p>
+      main.innerHTML = `<div class="panel"><h2>▶️ YouTube Unlisted Link Portal</h2>
         <div class="grid-2">
           <select id="yt-batch" class="field">${batches.map(b => `<option value="${b.id}">${b.title} (${b.level})</option>`).join("")}</select>
-          <input id="yt-dur" class="field" placeholder="Duration (e.g. 60m)" value="60m" />
-          <input id="yt-title" class="field span-2" placeholder="Lecture Title (e.g. Lec 03: Matrices Unlisted)" />
-          <input id="yt-url" class="field span-2" placeholder="https://youtu.be/... or https://www.youtube.com/watch?v=... or Video ID" />
+          <input id="yt-dur" class="field" value="60m" />
+          <input id="yt-title" class="field span-2" placeholder="Lecture Title" />
+          <input id="yt-url" class="field span-2" placeholder="Unlisted YouTube URL or 11-char ID" />
         </div>
-        <button class="btn btn-teal" style="margin-top:10px;" onclick="attachYtUnlisted()">+ Attach Unlisted YouTube Link</button>
-        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Lecture</th><th>Video ID</th><th>Privacy</th><th></th></tr></thead><tbody>
-          ${batches.flatMap(b => b.lectures.filter(l => l.kind !== "local").map(l => `
-            <tr><td>${b.title}</td><td><strong>${l.title}</strong></td><td><code>${l.ytId || "dQw4w9WgXcQ"}</code></td><td><span class="badge b-yt">UNLISTED</span></td>
-            <td><button class="btn btn-ghost btn-sm" onclick="openPlayer('${b.id}','${l.id}')">Preview</button></td></tr>
-          `)).join("")}
-        </tbody></table></div>
-      </div>`;
+        <button class="btn btn-teal" style="margin-top:10px;" onclick="attachYtUnlisted()">+ Attach Unlisted Link</button></div>`;
     }
-
     function attachYtUnlisted() {
       const b = batches.find(x => x.id === document.getElementById("yt-batch").value);
       const title = document.getElementById("yt-title").value.trim();
-      const dur = document.getElementById("yt-dur").value.trim() || "60m";
       const ytId = extractYtId(document.getElementById("yt-url").value);
-      if (!title || !ytId) return alert("Enter a lecture title and a valid YouTube URL or 11-char ID.");
-      b.lectures.push({ id: "yt-" + Date.now(), title, dur, ytId, kind: "yt-unlisted" });
-      save(); alert(`Attached Unlisted YouTube lecture to ${b.title}.`); render();
+      if (!title || !ytId) return alert("Enter title and valid YouTube link/ID.");
+      b.lectures.push({ id: "yt-" + Date.now(), title, dur: document.getElementById("yt-dur").value.trim() || "60m", ytId, kind: "yt-unlisted" });
+      save(); alert("Attached!"); render();
     }
 
-    // TEACHER: Separate Google Drive Notes Portal
     function renderTeacherDriveNotes(main) {
-      main.innerHTML = `<div class="panel">
-        <h2>📁 Google Drive Notes Portal (Teacher)</h2>
-        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Publish Google Drive PDF/folder links for students by batch.</p>
+      main.innerHTML = `<div class="panel"><h2>📁 Google Drive Notes Portal</h2>
         <div class="grid-2">
-          <select id="dn-batch" class="field">${batches.map(b => `<option value="${b.id}">${b.title} (${b.level})</option>`).join("")}</select>
-          <input id="dn-title" class="field" placeholder="Notes / DPP Title (e.g. Calculus Formula PDF)" />
-          <input id="dn-url" class="field span-2" placeholder="https://drive.google.com/file/d/... or Drive Folder Link" />
+          <select id="dn-batch" class="field">${batches.map(b => `<option value="${b.id}">${b.title}</option>`).join("")}</select>
+          <input id="dn-title" class="field" placeholder="Notes / DPP Title" />
+          <input id="dn-url" class="field span-2" placeholder="Google Drive URL" />
         </div>
-        <button class="btn btn-primary" style="margin-top:10px;" onclick="publishDriveNote()">+ Publish Google Drive Notes</button>
-        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Notes Title</th><th>Drive Link</th><th></th></tr></thead><tbody>
-          ${driveNotes.map(n => `
-            <tr><td>${n.batch}</td><td><strong>${n.title}</strong></td>
-            <td><a class="btn btn-ghost btn-sm" href="${n.url}" target="_blank">Open Drive</a></td>
-            <td><button class="btn btn-danger btn-sm" onclick="driveNotes=driveNotes.filter(x=>x.id!=='${n.id}');save();render();">✕</button></td></tr>
-          `).join("")}
-        </tbody></table></div>
-      </div>`;
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="publishDriveNote()">+ Publish Notes</button>
+        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Title</th><th>Link</th></tr></thead><tbody>${driveNotes.map(n => `<tr><td>${n.batch}</td><td>${n.title}</td><td><a class="btn btn-ghost btn-sm" href="${n.url}" target="_blank">Open</a></td></tr>`).join("")}</tbody></table></div></div>`;
     }
-
     function publishDriveNote() {
       const b = batches.find(x => x.id === document.getElementById("dn-batch").value);
       const title = document.getElementById("dn-title").value.trim();
       const url = normalizeDriveUrl(document.getElementById("dn-url").value);
-      if (!title || !url) return alert("Enter notes title and Google Drive link.");
+      if (!title || !url) return alert("Enter title and Drive link.");
       driveNotes.unshift({ id: "dn-" + Date.now(), batchId: b.id, batch: b.title, title, url, updated: new Date().toISOString().slice(0, 10) });
-      save(); alert(`Google Drive notes published for ${b.title}.`); render();
+      save(); render();
     }
 
-    // STUDENT: Dedicated Watch Videos Vault (all 8 batches)
     function renderStudentWatchVideos(main) {
-      const filteredBatches = studentBatchFilter === "All" ? batches : batches.filter(b => b.id === studentBatchFilter);
-      main.innerHTML = `<div class="panel">
-        <h2>🎬 Student Video Classroom Vault</h2>
-        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Watch Unlisted YouTube lectures and uploaded batch recordings across all batches.</p>
-        <div class="filters">
-          <button class="chip ${studentBatchFilter === "All" ? "active" : ""}" onclick="studentBatchFilter='All';render();">All Batches</button>
-          ${batches.map(b => `<button class="chip ${studentBatchFilter === b.id ? "active" : ""}" onclick="studentBatchFilter='${b.id}';render();">${b.level}</button>`).join("")}
-        </div>
-        <div class="cards">
-          ${filteredBatches.map(b => `
-            <div class="card">
-              <div class="card-top ${b.track === "Competitive" ? "comp" : ""}"><div><span class="pill">${b.level}</span><h3 style="margin-top:6px;">${b.title}</h3></div><span class="pill">${b.lectures.length} Videos</span></div>
-              <div class="card-body">
-                ${b.lectures.map(l => `
-                  <div class="lec-row">
-                    <button class="lec-btn" onclick="openPlayer('${b.id}','${l.id}')">${watched.includes(l.id) ? "✅" : "▶"} ${l.title}</button>
-                    <span class="badge ${l.kind === "local" ? "b-ok" : "b-yt"}">${l.kind === "local" ? "UPLOAD" : "UNLISTED"}</span>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          `).join("")}
-        </div>
-      </div>`;
+      const list = studentBatchFilter === "All" ? batches : batches.filter(b => b.id === studentBatchFilter);
+      main.innerHTML = `<div class="panel"><h2>🎬 Watch Videos Vault</h2>
+        <div class="toolbar"><button class="chip ${studentBatchFilter === "All" ? "active" : ""}" onclick="studentBatchFilter='All';render();">All</button>${batches.map(b => `<button class="chip ${studentBatchFilter === b.id ? "active" : ""}" onclick="studentBatchFilter='${b.id}';render();">${b.level}</button>`).join("")}</div>
+        <div class="cards">${list.map(b => `<div class="card"><div class="card-top ${b.track === "Competitive" ? "comp" : ""}"><strong>${b.title}</strong><span class="pill">${b.lectures.length}</span></div><div class="card-body">${b.lectures.map(l => `<div class="lec-row"><button class="lec-btn" onclick="openPlayer('${b.id}','${l.id}')">${watched.includes(l.id) ? "✅" : "▶"} ${l.title}</button><span class="badge ${l.kind === "local" ? "b-ok" : "b-yt"}">${l.kind === "local" ? "UPLOAD" : "UNLISTED"}</span></div>`).join("")}</div></div>`).join("")}</div></div>`;
     }
 
-    // STUDENT: Dedicated Google Drive Notes Viewer
     function renderStudentDriveNotes(main) {
       const list = studentBatchFilter === "All" ? driveNotes : driveNotes.filter(n => n.batchId === studentBatchFilter);
-      main.innerHTML = `<div class="panel">
-        <h2>📁 Google Drive Notes (Student Portal)</h2>
-        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Access notes and DPPs shared by teachers via Google Drive.</p>
-        <div class="filters">
-          <button class="chip ${studentBatchFilter === "All" ? "active" : ""}" onclick="studentBatchFilter='All';render();">All Batches</button>
-          ${batches.map(b => `<button class="chip ${studentBatchFilter === b.id ? "active" : ""}" onclick="studentBatchFilter='${b.id}';render();">${b.level}</button>`).join("")}
-        </div>
-        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Notes / DPP Title</th><th>Updated</th><th>Action</th></tr></thead><tbody>
-          ${list.length ? list.map(n => `
-            <tr><td>${n.batch}</td><td><strong>${n.title}</strong></td><td>${n.updated || "-"}</td>
-            <td><a class="btn btn-primary btn-sm" href="${n.url}" target="_blank">Open Google Drive</a></td></tr>
-          `).join("") : `<tr><td colspan="4" style="color:var(--muted);">No Google Drive notes for this batch yet.</td></tr>`}
-        </tbody></table></div>
-      </div>`;
-    }
-
-    function renderStudentBatches(main) {
-      const list = batches.filter(b => activeTrack === "All" || b.track === activeTrack);
-      main.innerHTML = `<div class="panel"><h2>📚 All Batches (${list.length})</h2>
-        <div class="filters">${TRACKS.map(t => `<button class="chip ${t === activeTrack ? "active" : ""}" onclick="activeTrack='${t}';render();">${t}</button>`).join("")}</div>
-        <div class="cards">${list.map(b => `
-          <div class="card">
-            <div class="card-top ${b.track === "Competitive" ? "comp" : ""}"><div><span class="pill">${b.level}</span><h3 style="margin-top:6px;">${b.title}</h3></div><span class="pill">${enrolled.includes(b.id) ? "ENROLLED" : b.validity}</span></div>
-            <div class="card-body">
-              <small style="color:var(--muted);">👨‍🏫 ${b.teacher} • ${b.lectures.length} lectures</small>
-              ${b.lectures.map(l => `<div class="lec-row"><button class="lec-btn" onclick="openPlayer('${b.id}','${l.id}')">${watched.includes(l.id) ? "✅" : "▶"} ${l.title}</button><small style="color:var(--muted);">${l.dur}</small></div>`).join("")}
-              <div class="card-foot">
-                <div><strong>₹${b.fee}</strong><span class="strike">₹${b.mrp || b.fee + 500}</span></div>
-                ${enrolled.includes(b.id) ? `<button class="btn btn-teal btn-sm" onclick="studentBatchFilter='${b.id}';activeTab='watch_videos';render();">Watch</button>` : `<button class="btn btn-primary btn-sm" onclick="if(!cart.includes('${b.id}'))cart.push('${b.id}');save();render();openCart();">+ Cart</button>`}
-              </div>
-            </div>
-          </div>`).join("")}</div></div>`;
+      main.innerHTML = `<div class="panel"><h2>📁 Google Drive Notes</h2>
+        <div class="toolbar"><button class="chip ${studentBatchFilter === "All" ? "active" : ""}" onclick="studentBatchFilter='All';render();">All</button>${batches.map(b => `<button class="chip ${studentBatchFilter === b.id ? "active" : ""}" onclick="studentBatchFilter='${b.id}';render();">${b.level}</button>`).join("")}</div>
+        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Title</th><th>Action</th></tr></thead><tbody>${list.map(n => `<tr><td>${n.batch}</td><td><strong>${n.title}</strong></td><td><a class="btn btn-primary btn-sm" href="${n.url}" target="_blank">Open Drive</a></td></tr>`).join("")}</tbody></table></div></div>`;
     }
 
     function renderAdminBatches(main) {
       main.innerHTML = `<div class="panel"><h2>📚 Batches &amp; Fee Control</h2>
-        <div class="grid-2"><input id="ab-t" class="field" placeholder="New Batch Title" /><input id="ab-l" class="field" placeholder="Level" /><input id="ab-f" class="field" type="number" value="1999" /><button class="btn btn-primary btn-sm" onclick="addBatch()">+ Add Batch</button></div>
         <div class="table-wrap"><table><thead><tr><th>Title</th><th>Level</th><th>Fee</th></tr></thead><tbody>${batches.map(b => `<tr><td><strong>${b.title}</strong></td><td>${b.level}</td><td>₹${b.fee}</td></tr>`).join("")}</tbody></table></div></div>`;
     }
-    function addBatch() { const t = document.getElementById("ab-t").value.trim(); if (!t) return; batches.push({ id: "b-" + Date.now(), track: "School", title: t, teacher: "A R Faculty", validity: "1 Year", level: document.getElementById("ab-l").value.trim() || "Custom", fee: Number(document.getElementById("ab-f").value) || 999, mrp: 2999, lectures: [] }); save(); render(); }
 
     function renderAttendance(main, readOnly) {
       const d = new Date().toISOString().slice(0, 10);
@@ -596,26 +680,20 @@
     function renderProgress(main) {
       const days = Object.keys(attendance);
       const totalL = batches.reduce((s, b) => s + b.lectures.length, 0);
-      main.innerHTML = `<div class="panel"><h2>📊 Learning Progress Report</h2>
-        <div class="kpis"><div class="kpi"><small>Lectures Watched</small><strong>${watched.length}/${totalL}</strong></div><div class="kpi"><small>Drive Notes Published</small><strong>${driveNotes.length}</strong></div><div class="kpi"><small>Best DPP Score</small><strong>${bestScore}/${QUIZ.length}</strong></div></div>
+      main.innerHTML = `<div class="panel"><h2>📊 Progress Report</h2>
+        <div class="kpis"><div class="kpi"><small>Lectures Watched</small><strong>${watched.length}/${totalL}</strong></div><div class="kpi"><small>Admissions</small><strong>${admissions.length}</strong></div><div class="kpi"><small>Best DPP</small><strong>${bestScore}/${QUIZ.length}</strong></div></div>
         <div class="table-wrap"><table><thead><tr><th>Student</th><th>Batch</th><th>Attendance %</th></tr></thead><tbody>${students.map(s => { let p = 0, m = 0; days.forEach(d => { if (attendance[d][s.id]) { m++; if (attendance[d][s.id] === "P") p++; } }); return `<tr><td><strong>${s.name}</strong></td><td>${s.batch}</td><td>${m ? Math.round((p / m) * 100) : 0}%</td></tr>`; }).join("")}</tbody></table></div></div>`;
     }
 
     function renderSyllabus(main) {
-      const canEdit = session.role === "teacher";
-      main.innerHTML = `<div class="panel"><h2>📑 Syllabus</h2>
-        ${canEdit ? `<div class="grid-2"><input id="syb" class="field" placeholder="Batch" /><input id="syt" class="field" placeholder="Title" /><input id="syu" class="field span-2" placeholder="PDF / Drive URL" /></div><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="syllabus.unshift({id:'sy'+Date.now(),batch:document.getElementById('syb').value||'All',title:document.getElementById('syt').value,url:document.getElementById('syu').value});save();render();">+ Attach</button>` : ""}
-        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Title</th><th>Link</th></tr></thead><tbody>${syllabus.map(s => `<tr><td>${s.batch}</td><td>${s.title}</td><td><a class="btn btn-ghost btn-sm" href="${s.url}" target="_blank">Open</a></td></tr>`).join("")}</tbody></table></div></div>`;
+      main.innerHTML = `<div class="panel"><h2>📑 Syllabus</h2><div class="table-wrap"><table><thead><tr><th>Batch</th><th>Title</th><th>Link</th></tr></thead><tbody>${syllabus.map(s => `<tr><td>${s.batch}</td><td>${s.title}</td><td><a class="btn btn-ghost btn-sm" href="${s.url}" target="_blank">Open</a></td></tr>`).join("")}</tbody></table></div></div>`;
     }
 
     function renderDoubts(main) {
-      const canAsk = session.role === "student";
-      const canReply = session.role === "teacher" || session.role === "support";
+      const canAsk = session.role === "student", canReply = session.role === "teacher" || session.role === "support";
       main.innerHTML = `<div class="panel"><h2>❓ Doubt Sessions</h2>
-        ${canAsk ? `<div class="grid-2"><input id="dq" class="field span-2" placeholder="Ask your doubt..." /></div><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="doubts.unshift({id:'d'+Date.now(),student:session.name,batch:'Class 10',question:document.getElementById('dq').value,reply:''});save();render();">Post</button>` : ""}
-        ${doubts.map(d => `<div class="card" style="padding:12px;margin-top:10px;"><strong>${d.student} • ${d.batch}</strong><p>${d.question}</p><small style="color:var(--pw-teal);">Reply: ${d.reply || "Pending"}</small>
-          ${canReply ? `<div style="display:flex;gap:6px;margin-top:6px;"><input id="r-${d.id}" class="field" value="${d.reply || ""}" /><button class="btn btn-teal btn-sm" onclick="doubts.find(x=>x.id==='${d.id}').reply=document.getElementById('r-${d.id}').value;save();render();">Save</button></div>` : ""}
-        </div>`).join("")}</div>`;
+        ${canAsk ? `<div class="toolbar"><input id="dq" class="search-in" placeholder="Ask doubt..." /><button class="btn btn-primary btn-sm" onclick="doubts.unshift({id:'d'+Date.now(),student:session.name,batch:'Class 10',question:document.getElementById('dq').value,reply:''});save();render();">Post</button></div>` : ""}
+        ${doubts.map(d => `<div class="card" style="padding:12px;margin-top:8px;"><strong>${d.student} • ${d.batch}</strong><p>${d.question}</p><small style="color:var(--pw-teal);">Reply: ${d.reply || "Pending"}</small>${canReply ? `<div class="toolbar"><input id="r-${d.id}" class="search-in" value="${d.reply || ""}" /><button class="btn btn-teal btn-sm" onclick="doubts.find(x=>x.id==='${d.id}').reply=document.getElementById('r-${d.id}').value;save();render();">Save</button></div>` : ""}</div>`).join("")}</div>`;
     }
 
     function renderQuiz(main) {
@@ -625,38 +703,22 @@
     }
 
     function renderPayments(main) {
-      const canEdit = session.role === "admin";
-      main.innerHTML = `<div class="panel"><h2>💳 Payment Portal</h2><p style="margin:8px 0;">UPI: <strong>${cfg.upi}</strong> • WhatsApp: <strong>+91 ${cfg.phone}</strong></p>
-        <a class="btn btn-teal btn-sm" href="${cfg.payLink}" target="_blank">Open Payment Link</a>
-        ${canEdit ? `<div class="grid-2"><input id="pu" class="field" value="${cfg.upi}" /><input id="pl" class="field" value="${cfg.payLink}" /></div><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="cfg.upi=document.getElementById('pu').value;cfg.payLink=document.getElementById('pl').value;save();render();">Save</button>` : ""}</div>`;
+      main.innerHTML = `<div class="panel"><h2>💳 Payment Portal</h2><p style="margin:8px 0;">UPI: <strong>${cfg.upi}</strong> • WhatsApp: <strong>+91 ${cfg.phone}</strong></p><a class="btn btn-teal btn-sm" href="${cfg.payLink}" target="_blank">Open Payment Link</a></div>`;
     }
-
     function renderTeachers(main) {
-      main.innerHTML = `<div class="panel"><h2>👨‍🏫 Teachers List</h2><div class="grid-2"><input id="tn" class="field" placeholder="Name" /><input id="ts" class="field" placeholder="Subject" /></div><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="teachers.push({id:'t'+Date.now(),name:document.getElementById('tn').value,subject:document.getElementById('ts').value||'Maths',phone:cfg.phone});save();render();">+ Add</button>
-        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Subject</th></tr></thead><tbody>${teachers.map(t => `<tr><td>${t.name}</td><td>${t.subject}</td></tr>`).join("")}</tbody></table></div></div>`;
+      main.innerHTML = `<div class="panel"><h2>👨‍🏫 Teachers List</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Subject</th></tr></thead><tbody>${teachers.map(t => `<tr><td>${t.name}</td><td>${t.subject}</td></tr>`).join("")}</tbody></table></div></div>`;
     }
-
     function renderStudents(main) {
-      const canAdd = session.role === "admin" || session.role === "teacher";
-      main.innerHTML = `<div class="panel"><h2>🧑‍🎓 Students List</h2>
-        ${canAdd ? `<div class="grid-2"><input id="sn" class="field" placeholder="Name" /><input id="sb" class="field" placeholder="Batch" /></div><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="students.push({id:'s'+Date.now(),name:document.getElementById('sn').value,batch:document.getElementById('sb').value||'Class 10',phone:'-'});save();render();">+ Enroll</button>` : ""}
-        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Batch</th></tr></thead><tbody>${students.map(s => `<tr><td>${s.name}</td><td>${s.batch}</td></tr>`).join("")}</tbody></table></div></div>`;
+      main.innerHTML = `<div class="panel"><h2>🧑‍🎓 Students List</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Batch</th><th>Phone</th></tr></thead><tbody>${students.map(s => `<tr><td>${s.name}</td><td>${s.batch}</td><td>${s.phone}</td></tr>`).join("")}</tbody></table></div></div>`;
     }
-
     function renderContact(main) {
-      main.innerHTML = `<div class="panel"><h2>📞 Contact Portal</h2><p style="margin:8px 0;">WhatsApp &amp; Support: <strong>+91 ${cfg.phone}</strong></p>
-        <a class="btn btn-teal btn-sm" href="https://wa.me/${cfg.wa}" target="_blank">Chat on WhatsApp</a></div>`;
+      main.innerHTML = `<div class="panel"><h2>📞 Contact Portal</h2><p style="margin:8px 0;">WhatsApp: <strong>+91 ${cfg.phone}</strong></p><a class="btn btn-teal btn-sm" href="https://wa.me/${cfg.wa}" target="_blank">Chat on WhatsApp</a></div>`;
     }
-
     function renderDiagnostics(main) {
-      main.innerHTML = `<div class="panel"><h2>🛠️ Video Link Diagnostics</h2><div class="table-wrap"><table><thead><tr><th>Batch</th><th>Lecture</th><th>Source</th></tr></thead><tbody>
-        ${batches.flatMap(b => b.lectures.map(l => `<tr><td>${b.title}</td><td>${l.title}</td><td><span class="badge b-ok">${l.kind || "yt-unlisted"}</span></td></tr>`)).join("")}
-      </tbody></table></div></div>`;
+      main.innerHTML = `<div class="panel"><h2>🛠️ Video Diagnostics</h2><div class="table-wrap"><table><thead><tr><th>Batch</th><th>Lecture</th><th>Kind</th></tr></thead><tbody>${batches.flatMap(b => b.lectures.map(l => `<tr><td>${b.title}</td><td>${l.title}</td><td><span class="badge b-ok">${l.kind || "yt-unlisted"}</span></td></tr>`)).join("")}</tbody></table></div></div>`;
     }
-
     function renderBackup(main) {
-      main.innerHTML = `<div class="panel"><h2>💾 Backup &amp; Reset</h2>
-        <button class="btn btn-danger btn-sm" onclick="Object.keys(localStorage).filter(k=>k.startsWith('ar_m_')).forEach(k=>localStorage.removeItem(k));location.reload();">Reset Portal Data</button></div>`;
+      main.innerHTML = `<div class="panel"><h2>💾 Backup &amp; Reset</h2><button class="btn btn-danger btn-sm" onclick="Object.keys(localStorage).filter(k=>k.startsWith('ar_m_')).forEach(k=>localStorage.removeItem(k));location.reload();">Reset Portal Data</button></div>`;
     }
 
     function openPlayer(bId, lId) {
@@ -664,9 +726,7 @@
       const l = b.lectures.find(x => x.id === lId) || b.lectures[0];
       if (!l) return;
       if (!watched.includes(l.id)) { watched.push(l.id); save(); }
-      const media = l.kind === "local" && localVideoUrls[l.id]
-        ? `<video controls src="${localVideoUrls[l.id]}"></video>`
-        : `<iframe src="https://www.youtube.com/embed/${l.ytId || "dQw4w9WgXcQ"}" allowfullscreen></iframe>`;
+      const media = l.kind === "local" && localVideoUrls[l.id] ? `<video controls src="${localVideoUrls[l.id]}"></video>` : `<iframe src="https://www.youtube.com/embed/${l.ytId || "dQw4w9WgXcQ"}" allowfullscreen></iframe>`;
       document.getElementById("modal-box").className = "modal wide";
       document.getElementById("modal-box").innerHTML = `
         <button class="close-btn" style="position:absolute;top:14px;right:16px;" onclick="closeModal()">&times;</button>
@@ -676,35 +736,19 @@
             <div class="video-box">${media}</div>
             <textarea class="field" rows="3" style="margin-top:10px;" placeholder="Lecture notes & timestamps..." oninput="lecNotes['${l.id}']=this.value;save();">${lecNotes[l.id] || ""}</textarea>
           </div>
-          <div class="playlist">
-            ${b.lectures.map(x => `<button class="play-item ${x.id === l.id ? "active" : ""}" onclick="openPlayer('${b.id}','${x.id}')">${watched.includes(x.id) ? "✅" : "▶"} ${x.title}</button>`).join("")}
-          </div>
+          <div class="playlist">${b.lectures.map(x => `<button class="play-item ${x.id === l.id ? "active" : ""}" onclick="openPlayer('${b.id}','${x.id}')">${watched.includes(x.id) ? "✅" : "▶"} ${x.title}</button>`).join("")}</div>
         </div>`;
       document.getElementById("modal-overlay").classList.add("open");
     }
 
     function openCart() {
       const items = cart.map(id => batches.find(b => b.id === id)).filter(Boolean);
-      const sub = items.reduce((s, b) => s + b.fee, 0);
-      const disc = Math.round(sub * (promo ? PROMOS[promo] : 0));
-      const total = Math.max(0, sub - disc);
+      const total = items.reduce((s, b) => s + b.fee, 0);
       document.getElementById("drawer-box").innerHTML = `
         <div class="drawer-head"><h3>🛒 Cart (${items.length})</h3><button class="close-btn" onclick="closeCart()">&times;</button></div>
-        <div class="drawer-body">
-          ${items.map(b => `<div class="card" style="padding:10px;margin-bottom:8px;flex-direction:row;justify-content:space-between;align-items:center;"><div><strong>${b.title}</strong><br><small style="color:var(--muted);">₹${b.fee}</small></div><button class="btn btn-ghost btn-sm" onclick="cart=cart.filter(x=>x!=='${b.id}');save();openCart();">Remove</button></div>`).join("") || "<p>Empty</p>"}
-          <div class="card" style="padding:12px;">
-            <div style="display:flex;gap:6px;"><input id="pc" class="field" placeholder="AR20 or NET10" value="${promo || ""}" /><button class="btn btn-ghost btn-sm" onclick="const k=(document.getElementById('pc').value||'').toUpperCase();if(!PROMOS[k])return alert('Use AR20 or NET10');promo=k;openCart();">Apply</button></div>
-            <div style="margin-top:10px;font-weight:800;display:flex;justify-content:space-between;"><span>Total</span><span>₹${total}</span></div>
-          </div>
-        </div>
-        <div class="drawer-foot"><button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="itemsEnroll(${total})">Confirm ₹${total} on WhatsApp</button></div>`;
+        <div class="drawer-body">${items.map(b => `<div class="card" style="padding:10px;margin-bottom:8px;"><strong>${b.title}</strong><span>₹${b.fee}</span></div>`).join("") || "<p>Empty</p>"}</div>
+        <div class="drawer-foot"><button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="cart.forEach(id=>{if(!enrolled.includes(id))enrolled.push(id)});cart=[];save();closeCart();render();">Unlock ₹${total} Batches</button></div>`;
       document.getElementById("drawer-overlay").classList.add("open");
-    }
-    function itemsEnroll(total) {
-      cart.forEach(id => { if (!enrolled.includes(id)) enrolled.push(id); });
-      const names = cart.map(id => batches.find(b => b.id === id)?.title).filter(Boolean);
-      cart = []; promo = null; save(); closeCart(); render();
-      window.open(`https://wa.me/${cfg.wa}?text=${encodeURIComponent(`Enrollment: ${names.join(", ")} | Total: ₹${total} | UPI: ${cfg.upi}`)}`, "_blank");
     }
 
     function closeModal() { document.getElementById("modal-overlay").classList.remove("open"); }
