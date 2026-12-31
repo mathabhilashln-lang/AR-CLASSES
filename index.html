@@ -3,699 +3,756 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A R CLASSES – Recorded Mathematics Batches</title>
+  <title>A R CLASSES – PW-Style Maths Classroom</title>
   <style>
     :root {
-      --primary: #5a4bda;
-      --primary-dark: #4335b8;
-      --accent: #ffb703;
-      --emerald: #0d9488;
-      --bg: #f3f5fc;
+      --pw-indigo: #5a4bda;
+      --pw-indigo-dark: #3f31b5;
+      --pw-violet: #7c3aed;
+      --pw-gold: #ffb703;
+      --pw-teal: #0d9488;
+      --pw-red: #dc2626;
+      --bg: #f4f6fc;
       --surface: #ffffff;
-      --surface-alt: #f8f9fe;
-      --text: #111827;
-      --muted: #5b6475;
-      --border: #e2e6f0;
-      --shadow: 0 6px 20px rgba(24, 32, 76, 0.07);
+      --surface-2: #f8f9fe;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 28px rgba(30, 27, 75, 0.08);
     }
     body.dark {
-      --bg: #0b1020;
-      --surface: #141c33;
-      --surface-alt: #1c2746;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #2a375c;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --bg: #090e1c;
+      --surface: #111930;
+      --surface-2: #192444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #26355c;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 64px; transition: background 0.2s, color 0.2s; }
 
-    .topbar {
-      background: linear-gradient(90deg, #2b1e8c, #5a4bda);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-align: center;
-      padding: 7px 14px;
+    .announce {
+      background: linear-gradient(90deg, #1e1b4b, var(--pw-indigo), var(--pw-violet));
+      color: #fff; font-size: 0.8rem; font-weight: 600; padding: 7px 14px;
+      display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
     }
+    .announce a { color: var(--pw-gold); text-decoration: none; font-weight: 800; }
 
     header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: var(--shadow);
+      position: sticky; top: 0; z-index: 120;
+      background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
     }
-    .header-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .nav-wrap {
+      max-width: 1360px; margin: 0 auto; padding: 11px 16px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .logo-mark {
+    .brand-badge {
       width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), #8b5cf6);
-      color: #fff; font-weight: 900; font-size: 1.05rem;
-      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--pw-indigo), var(--pw-violet));
+      color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 1.05rem;
     }
-    .brand-title { font-size: 1.25rem; font-weight: 900; letter-spacing: -0.4px; }
-    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .brand-name { font-size: 1.22rem; font-weight: 900; letter-spacing: -0.4px; }
+    .brand-tag { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
 
-    .search-box {
-      flex: 1; min-width: 200px;
-      display: flex; align-items: center;
-      background: var(--surface-alt); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 12px;
+    .search {
+      flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 8px 12px;
     }
-    .search-box input {
-      border: none; background: transparent; color: var(--text);
-      width: 100%; font-size: 0.9rem; outline: none; margin-left: 8px;
-    }
+    .search input { width: 100%; border: none; background: transparent; color: var(--text); outline: none; font-size: 0.9rem; }
 
-    .nav-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    .actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     .btn {
-      border: none; border-radius: 10px; padding: 8px 13px;
-      font-weight: 700; font-size: 0.84rem; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      border: none; border-radius: 10px; padding: 8px 13px; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
-    .btn-accent { background: var(--accent); color: #111827; }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .btn-primary { background: var(--pw-indigo); color: #fff; }
+    .btn-primary:hover { background: var(--pw-indigo-dark); }
+    .btn-gold { background: var(--pw-gold); color: #0f172a; }
+    .btn-teal { background: var(--pw-teal); color: #fff; }
+    .btn-danger { background: var(--pw-red); color: #fff; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
 
-    .container { max-width: 1280px; margin: 0 auto; padding: 18px 16px; }
+    .app { max-width: 1360px; margin: 0 auto; padding: 18px 16px; display: grid; grid-template-columns: 235px 1fr; gap: 18px; align-items: start; }
+
+    .sidebar {
+      position: sticky; top: 76px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow);
+      max-height: calc(100vh - 96px); overflow-y: auto;
+    }
+    .side-btn {
+      width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
+      padding: 9px 12px; border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .side-btn.active { background: rgba(90, 75, 218, 0.12); color: var(--pw-indigo); }
+    body.dark .side-btn.active { color: #a5b4fc; background: rgba(90, 75, 218, 0.25); }
+    .side-divider { height: 1px; background: var(--border); margin: 5px 0; }
 
     .hero {
-      background: radial-gradient(circle at top right, #7c3aed, var(--primary) 55%, #1e1b4b);
-      color: #fff; border-radius: 20px; padding: 28px;
-      display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center;
-      margin-bottom: 16px;
+      background: linear-gradient(125deg, #1e1b4b 0%, var(--pw-indigo) 55%, var(--pw-violet) 100%);
+      color: #fff; border-radius: 20px; padding: 26px; margin-bottom: 16px;
+      display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: center; box-shadow: var(--shadow);
     }
-    .hero-pill {
-      display: inline-block; background: rgba(255,255,255,0.16);
-      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;
-    }
-    .hero h1 { font-size: 1.95rem; line-height: 1.15; margin-bottom: 10px; }
-    .hero p { font-size: 0.95rem; opacity: 0.92; line-height: 1.5; margin-bottom: 16px; }
-    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .stat-card {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 14px; padding: 14px;
-    }
-    .stat-card strong { font-size: 1.2rem; display: block; color: var(--accent); }
-    .stat-card span { font-size: 0.8rem; opacity: 0.9; }
+    .hero-chip { display: inline-block; background: rgba(255,255,255,0.16); padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; margin-bottom: 10px; }
+    .hero h1 { font-size: 1.85rem; line-height: 1.15; margin-bottom: 8px; }
+    .hero p { font-size: 0.92rem; opacity: 0.92; line-height: 1.5; margin-bottom: 14px; }
+    .hero-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .metric { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 12px; }
+    .metric strong { display: block; font-size: 1.15rem; color: var(--pw-gold); }
+    .metric span { font-size: 0.77rem; opacity: 0.9; }
 
-    .kpi-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px; margin-bottom: 16px;
-    }
-    .kpi-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .kpi-card small { color: var(--muted); font-weight: 700; display: block; }
-    .kpi-card strong { font-size: 1.15rem; color: var(--primary); }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .chip.active { background: var(--pw-indigo); border-color: var(--pw-indigo); color: #fff; }
 
-    .tracks-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .track-chip {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 8px 15px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-    }
-    .track-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .levels { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
+    .lvl { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .lvl.active { border-color: var(--pw-indigo); color: var(--pw-indigo); background: rgba(90,75,218,0.1); }
 
-    .level-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; }
-    .level-btn {
-      background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted);
-      padding: 6px 13px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .level-btn.active { border-color: var(--primary); color: var(--primary); background: rgba(90,75,218,0.1); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 15px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+    .card-top { padding: 16px 18px; color: #fff; background: linear-gradient(135deg, #3730a3, #6d28d9); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-top.comp { background: linear-gradient(135deg, #0f766e, #2563eb); }
+    .pill { background: rgba(255,255,255,0.2); padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+    .card-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.79rem; color: var(--muted); margin-bottom: 10px; }
+    .prog-bar { height: 7px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 5px 0 12px; }
+    .prog-fill { height: 100%; background: var(--pw-teal); }
+    .lec-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 9px 11px; margin-bottom: 12px; }
+    .lec-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 0.81rem; }
+    .lec-row:last-child { border-bottom: none; }
+    .lec-btn { background: none; border: none; color: var(--pw-indigo); font-weight: 700; text-align: left; cursor: pointer; }
+    body.dark .lec-btn { color: #a5b4fc; }
+    .card-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .price { font-size: 1.12rem; font-weight: 900; }
+    .strike { font-size: 0.78rem; color: var(--muted); text-decoration: line-through; margin-left: 4px; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(315px, 1fr)); gap: 16px; }
-    .batch-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
-    }
-    .batch-banner {
-      padding: 16px 18px; color: #fff;
-      background: linear-gradient(135deg, #3730a3, #6d28d9);
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-    }
-    .batch-banner.comp { background: linear-gradient(135deg, #0f766e, #2563eb); }
-    .tag {
-      background: rgba(255,255,255,0.2); padding: 3px 9px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
-    }
-    .batch-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; }
-    .batch-body h3 { font-size: 1.1rem; margin-bottom: 6px; }
-    .batch-meta { font-size: 0.81rem; color: var(--muted); margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .kpi small { color: var(--muted); font-weight: 700; display: block; }
+    .kpi strong { font-size: 1.2rem; color: var(--pw-indigo); }
 
-    .progress-wrap { margin-bottom: 12px; }
-    .progress-label { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
-    .progress-bar { height: 7px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
-    .progress-fill { height: 100%; background: var(--emerald); transition: width 0.25s; }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-2); font-weight: 800; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .b-ok { background: rgba(13,148,136,0.16); color: var(--pw-teal); }
+    .b-no { background: rgba(220,38,38,0.15); color: var(--pw-red); }
 
-    .lecture-preview {
-      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px; margin-bottom: 14px; font-size: 0.83rem;
-    }
-    .lecture-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 0; border-bottom: 1px dashed var(--border); gap: 8px;
-    }
-    .lecture-row:last-child { border-bottom: none; }
-    .play-link {
-      background: none; border: none; color: var(--primary); font-weight: 700;
-      cursor: pointer; font-size: 0.82rem; text-align: left;
-    }
-
-    .batch-footer {
-      margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding-top: 12px; border-top: 1px solid var(--border); flex-wrap: wrap;
-    }
-    .price-now { font-size: 1.12rem; font-weight: 900; }
-    .price-mrp { font-size: 0.78rem; color: var(--muted); text-decoration: line-through; margin-left: 4px; }
-
-    /* Drawers & Modals */
-    .overlay {
-      display: none; position: fixed; inset: 0; background: rgba(6, 10, 24, 0.72);
-      z-index: 250; justify-content: center; align-items: center; padding: 14px;
-    }
-    .overlay.drawer-mode { justify-content: flex-end; padding: 0; }
-    .overlay.open { display: flex; }
-
-    .modal {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      width: 100%; max-width: 840px; max-height: 92vh; overflow-y: auto; padding: 20px;
-      position: relative;
-    }
-    .drawer {
-      background: var(--bg); width: 100%; max-width: 440px; height: 100%;
-      display: flex; flex-direction: column; border-left: 1px solid var(--border);
-    }
-    .drawer-head {
-      background: var(--surface); padding: 14px 18px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 14px; }
-    .drawer-foot { background: var(--surface); padding: 12px 16px; border-top: 1px solid var(--border); }
-
-    .close-btn {
-      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; width: 34px; height: 34px; font-size: 1.2rem; cursor: pointer;
-    }
-    .video-box { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; margin: 12px 0; }
-    .video-box iframe { width: 100%; height: 100%; border: 0; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .span-2 { grid-column: 1 / -1; }
-    .field {
-      width: 100%; background: var(--surface-alt); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem;
-    }
-    .card-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; margin-bottom: 10px;
-    }
-    .option-btn {
-      display: block; width: 100%; text-align: left; padding: 10px 12px; margin-top: 7px;
-      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; cursor: pointer; font-weight: 600;
-    }
-    .option-btn.correct { border-color: #16a34a; background: rgba(22,163,74,0.14); }
-    .option-btn.wrong { border-color: #dc2626; background: rgba(220,38,38,0.14); }
-    .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+    .field { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 0.88rem; }
 
-    @media (max-width: 760px) {
+    .doubt-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .reply-box { margin-top: 8px; padding: 8px 10px; background: var(--surface); border-left: 3px solid var(--pw-teal); border-radius: 8px; font-size: 0.84rem; }
+
+    /* Player Modal & Cart Drawer */
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(6,10,24,0.72); z-index: 250; justify-content: center; align-items: center; padding: 14px; }
+    .overlay.drawer { justify-content: flex-end; padding: 0; }
+    .overlay.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; padding: 20px; position: relative; }
+    .drawer-panel { background: var(--bg); width: 100%; max-width: 430px; height: 100%; display: flex; flex-direction: column; border-left: 1px solid var(--border); }
+    .drawer-head, .drawer-foot { background: var(--surface); padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-foot { border-top: 1px solid var(--border); border-bottom: none; display: block; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 14px; }
+    .close-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; width: 34px; height: 34px; font-size: 1.2rem; cursor: pointer; }
+
+    .player-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-top: 12px; }
+    .video-box { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
+    .video-box iframe, .video-box video { width: 100%; height: 100%; border: 0; }
+    .playlist { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; max-height: 360px; overflow-y: auto; }
+    .play-item { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 8px 10px; margin-bottom: 7px; cursor: pointer; font-size: 0.82rem; font-weight: 700; }
+    .play-item.active { border-color: var(--pw-indigo); background: rgba(90,75,218,0.12); }
+
+    .opt { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-top: 7px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-weight: 600; }
+    .opt.ok { border-color: #16a34a; background: rgba(22,163,74,0.14); }
+    .opt.bad { border-color: #dc2626; background: rgba(220,38,38,0.14); }
+
+    @media (max-width: 960px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { position: static; flex-direction: row; overflow-x: auto; max-height: none; }
+      .side-divider { display: none; }
+      .player-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
       .hero { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <div class="topbar">
-    🎓 A R CLASSES • Recorded Maths: Classes 8–12 | JEE Advanced | CSIR-NET | JRF | KSET • Codes: <b>AR20</b> (20% OFF) &amp; <b>NET10</b>
+  <div class="announce">
+    <span>🎓 <strong>A R CLASSES</strong> • PW-Style Recorded Maths</span>
+    <span>WhatsApp &amp; Payment: <a href="https://wa.me/918951732203" target="_blank">+91 8951732203</a></span>
+    <span>Promos: <b>AR20</b> (20% OFF) • <b>NET10</b> (10% OFF)</span>
   </div>
 
   <header>
-    <div class="header-inner">
-      <div class="brand" onclick="resetFilters()">
-        <div class="logo-mark">AR</div>
+    <div class="nav-wrap">
+      <div class="brand" onclick="switchTab('batches')">
+        <div class="brand-badge">AR</div>
         <div>
-          <div class="brand-title">A R CLASSES</div>
-          <div class="brand-sub">Recorded Maths Academy</div>
+          <div class="brand-name">A R CLASSES</div>
+          <div class="brand-tag">Classroom &amp; LMS</div>
         </div>
       </div>
 
-      <div class="search-box">
+      <div class="search">
         <span>🔎</span>
-        <input id="search-input" placeholder="Search calculus, real analysis, algebra, trigonometry, KSET..." oninput="renderBatches()" />
+        <input id="q" placeholder="Search Class 8–12, JEE Adv, CSIR-NET, JRF, KSET..." oninput="renderBatches()" />
       </div>
 
-      <div class="nav-actions">
-        <button class="btn btn-outline" onclick="openFormulaModal()">📐 Formulas</button>
-        <button class="btn btn-outline" onclick="openQuizModal()">📝 DPP Quiz</button>
-        <button class="btn btn-outline" onclick="openPortalDrawer()">👤 Portal (<span id="enrolled-count">0</span>)</button>
-        <button class="btn btn-outline" onclick="toggleTheme()" id="theme-btn">🌙</button>
-        <button class="btn btn-primary" onclick="openCartDrawer()">🛒 Cart (<span id="cart-count">0</span>)</button>
+      <div class="actions">
+        <span id="role-pill" class="badge b-ok" style="display:none;"></span>
+        <button class="btn btn-ghost btn-sm" id="btn-s-login" onclick="openLogin('student')">🎓 Student Login</button>
+        <button class="btn btn-ghost btn-sm" id="btn-t-login" onclick="openLogin('teacher')">👨‍🏫 Teacher Login</button>
+        <button class="btn btn-danger btn-sm" id="btn-logout" style="display:none;" onclick="logout()">Logout</button>
+        <button class="btn btn-ghost btn-sm" id="theme-btn" onclick="toggleTheme()">🌙</button>
+        <button class="btn btn-primary btn-sm" onclick="openCart()">🛒 Cart (<span id="cart-cnt">0</span>)</button>
       </div>
     </div>
   </header>
 
-  <div class="container">
-    <section class="hero">
-      <div>
-        <div class="hero-pill">100% Recorded • Notes, Speed Control &amp; PYQ Vault</div>
-        <h1>Master Mathematics from Class 8 to CSIR-NET, JRF &amp; KSET</h1>
-        <p>Structured recorded video lectures, board &amp; competitive DPPs, formula sheets, and PYQ breakdowns under <strong>A R CLASSES</strong>.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-accent" onclick="openPlayer('cls8', '8-1')">▶ Watch Free Sample Lecture</button>
-          <button class="btn btn-outline" style="color:#fff;background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.3);" onclick="openEnrollModal()">Quick Inquiry</button>
-        </div>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-card"><strong>8 – 12</strong><span>School Boards &amp; Foundations</span></div>
-        <div class="stat-card"><strong>JEE Adv</strong><span>Problem-Solving &amp; Rankers</span></div>
-        <div class="stat-card"><strong>NET / JRF</strong><span>Higher Maths Recorded Vault</span></div>
-        <div class="stat-card"><strong>KSET</strong><span>Paper-II Syllabus Coverage</span></div>
-      </div>
-    </section>
+  <div class="app">
+    <aside class="sidebar">
+      <button class="side-btn active" data-tab="batches" onclick="switchTab('batches')">📚 Batches</button>
+      <button class="side-btn" data-tab="classroom" onclick="switchTab('classroom')">🎬 My Classroom</button>
+      <button class="side-btn" data-tab="syllabus" onclick="switchTab('syllabus')">📑 Syllabus Portal</button>
+      <button class="side-btn" data-tab="notes" onclick="switchTab('notes')">📄 Notes Portal</button>
+      <button class="side-btn" data-tab="doubts" onclick="switchTab('doubts')">❓ Doubt Sessions</button>
+      <button class="side-btn" data-tab="quiz" onclick="switchTab('quiz')">📝 DPP &amp; Quiz</button>
+      <div class="side-divider"></div>
+      <button class="side-btn" data-tab="upload" onclick="switchTab('upload')">⬆️ Upload Video</button>
+      <button class="side-btn" data-tab="attendance" onclick="switchTab('attendance')">📅 Attendance</button>
+      <button class="side-btn" data-tab="progress" onclick="switchTab('progress')">📊 Progress Report</button>
+      <button class="side-btn" data-tab="payments" onclick="switchTab('payments')">💳 Payment Portal</button>
+      <button class="side-btn" data-tab="teachers" onclick="switchTab('teachers')">👨‍🏫 Teachers List</button>
+      <button class="side-btn" data-tab="students" onclick="switchTab('students')">🧑‍🎓 Students List</button>
+      <button class="side-btn" data-tab="contact" onclick="switchTab('contact')">📞 Contact Portal</button>
+    </aside>
 
-    <section class="kpi-strip" id="kpi-strip"></section>
-
-    <div class="tracks-bar" id="track-bar"></div>
-    <div class="level-bar" id="level-bar"></div>
-
-    <div class="grid" id="batch-grid"></div>
+    <main id="main-view"></main>
   </div>
 
-  <!-- Centered Modal -->
+  <!-- Video Player Modal -->
+  <div class="overlay" id="player-overlay" onclick="if(event.target===this) closePlayer()">
+    <div class="modal" id="player-box"></div>
+  </div>
+
+  <!-- Login Modal -->
   <div class="overlay" id="modal-overlay" onclick="if(event.target===this) closeModal()">
-    <div class="modal" id="modal-box"></div>
+    <div class="modal" style="max-width:520px;" id="modal-box"></div>
   </div>
 
-  <!-- Slide-over Drawer (Cart / Portal) -->
-  <div class="overlay drawer-mode" id="drawer-overlay" onclick="if(event.target===this) closeDrawer()">
-    <div class="drawer" id="drawer-box"></div>
+  <!-- Cart Drawer -->
+  <div class="overlay drawer" id="drawer-overlay" onclick="if(event.target===this) closeCart()">
+    <div class="drawer-panel" id="drawer-box"></div>
   </div>
 
   <script>
-    const CONFIG = {
-      academyName: "A R CLASSES",
-      whatsappNumber: "919876543210",
-      upiId: "arclasses@upi",
-      paymentLink: "https://rzp.io/l/ar-classes-batch"
+    const DEFAULT_CFG = {
+      academy: "A R CLASSES",
+      wa: "918951732203",
+      phone: "8951732203",
+      email: "arclasses.maths@gmail.com",
+      hours: "Mon – Sat: 8:00 AM – 8:00 PM",
+      upi: "8951732203@upi",
+      payLink: "https://rzp.io/l/ar-classes-batch",
+      doubtLiveLink: "https://meet.google.com/"
     };
-
-    const BATCHES = [
-      { id: "cls8", track: "School", level: "Class 8", title: "Foundation Maths – Class 8", teacher: "A R Faculty", validity: "1 Year Recorded", fee: 999, mrp: 1999, notesUrl: "https://drive.google.com/",
-        lectures: [
-          { id: "8-1", title: "Lec 01: Rational Numbers & Number Line", dur: "42 min", ytId: "dQw4w9WgXcQ" },
-          { id: "8-2", title: "Lec 02: Linear Equations in One Variable", dur: "48 min", ytId: "dQw4w9WgXcQ" },
-          { id: "8-3", title: "Lec 03: Mensuration – Solids & Surface Area", dur: "51 min", ytId: "dQw4w9WgXcQ" }
-        ]
-      },
-      { id: "cls9", track: "School", level: "Class 9", title: "Concept Builder – Class 9 Maths", teacher: "A R Faculty", validity: "1 Year Recorded", fee: 1199, mrp: 2299, notesUrl: "https://drive.google.com/",
-        lectures: [
-          { id: "9-1", title: "Lec 01: Polynomials & Algebraic Identities", dur: "55 min", ytId: "dQw4w9WgXcQ" },
-          { id: "9-2", title: "Lec 02: Euclid's Geometry & Triangles", dur: "49 min", ytId: "dQw4w9WgXcQ" }
-        ]
-      },
-      { id: "cls10", track: "School", level: "Class 10", title: "Board Achievers – Class 10 Maths", teacher: "A R Faculty", validity: "1 Year Recorded", fee: 1499, mrp: 2999, notesUrl: "https://drive.google.com/",
-        lectures: [
-          { id: "10-1", title: "Lec 01: Quadratic Equations & Discriminant", dur: "58 min", ytId: "dQw4w9WgXcQ" },
-          { id: "10-2", title: "Lec 02: Trigonometry Ratios & Identities", dur: "62 min", ytId: "dQw4w9WgXcQ" }
-        ]
-      },
-      { id: "cls11", track: "School", level: "Class 11", title: "Core Calculus & Algebra – Class 11", teacher: "A R Faculty", validity: "1 Year Recorded", fee: 1999, mrp: 3999, notesUrl: "https://drive.google.com/",
-        lectures: [
-          { id: "11-1", title: "Lec 01: Limits & First Principles", dur: "64 min", ytId: "dQw4w9WgXcQ" },
-          { id: "11-2", title: "Lec 02: Permutations & Combinations", dur: "57 min", ytId: "dQw4w9WgXcQ" }
-        ]
-      },
-      { id: "cls12", track: "School", level: "Class 12", title: "Senior Board Mastery – Class 12", teacher: "A R Faculty", validity: "1 Year Recorded", fee: 2199, mrp: 4299, notesUrl: "https://drive.google.com/",
-        lectures: [
-          { id: "12-1", title: "Lec 01: Definite Integrals & Properties", dur: "70 min", ytId: "dQw4w9WgXcQ" },
-          { id: "12-2", title: "Lec 02: Differential Equations (ODE)", dur: "61 min", ytId: "dQw4w9WgXcQ" }
-        ]
-      },
-      { id: "jee-adv", track: "Competitive", level: "JEE Advanced", title: "Ranker Vault – JEE Advanced Maths", teacher: "A R Senior Mentor", validity: "18 Months Recorded", fee: 3999, mrp: 7999, notesUrl: "https://drive.google.com/",
-        lectures: [
-          { id: "jee-1", title: "Lec 01: Complex Numbers & Geometry", dur: "85 min", ytId: "dQw4w9WgXcQ" },
-          { id: "jee-2", title: "Lec 02: Functional Equations & Inequalities", dur: "78 min", ytId: "dQw4w9WgXcQ" }
-        ]
-      },
-      { id: "net-jrf", track: "Competitive", level: "NET / JRF", title: "CSIR-NET & JRF Mathematical Sciences", teacher: "PhD Maths Mentors", validity: "18 Months Recorded", fee: 4999, mrp: 9999, notesUrl: "https://drive.google.com/",
-        lectures: [
-          { id: "net-1", title: "Lec 01: Real Analysis – Sequences & Metric Spaces", dur: "92 min", ytId: "dQw4w9WgXcQ" },
-          { id: "net-2", title: "Lec 02: Linear Algebra – Eigenvalues & SVD", dur: "88 min", ytId: "dQw4w9WgXcQ" }
-        ]
-      },
-      { id: "kset", track: "Competitive", level: "KSET", title: "KSET Paper-II Complete Recorded Course", teacher: "A R Faculty", validity: "12 Months Recorded", fee: 3499, mrp: 6999, notesUrl: "https://drive.google.com/",
-        lectures: [
-          { id: "kset-1", title: "Lec 01: Abstract Algebra – Groups & Rings", dur: "76 min", ytId: "dQw4w9WgXcQ" },
-          { id: "kset-2", title: "Lec 02: PDEs & Numerical Methods PYQs", dur: "72 min", ytId: "dQw4w9WgXcQ" }
-        ]
-      }
+    const DEFAULT_BATCHES = [
+      { id: "cls8", track: "School", level: "Class 8", title: "Foundation Maths – Class 8", teacher: "Dr. Abhilash L. N.", validity: "1 Year", fee: 999, mrp: 1999, lectures: [{ id: "8-1", title: "Lec 01: Rational Numbers", dur: "42m", ytId: "dQw4w9WgXcQ", kind: "yt" }, { id: "8-2", title: "Lec 02: Linear Equations", dur: "48m", ytId: "dQw4w9WgXcQ", kind: "yt" }] },
+      { id: "cls9", track: "School", level: "Class 9", title: "Concept Builder – Class 9", teacher: "Dr. Abhilash L. N.", validity: "1 Year", fee: 1199, mrp: 2299, lectures: [{ id: "9-1", title: "Lec 01: Polynomials", dur: "55m", ytId: "dQw4w9WgXcQ", kind: "yt" }] },
+      { id: "cls10", track: "School", level: "Class 10", title: "Board Achievers – Class 10", teacher: "Dr. Abhilash L. N.", validity: "1 Year", fee: 1499, mrp: 2999, lectures: [{ id: "10-1", title: "Lec 01: Quadratic Equations", dur: "58m", ytId: "dQw4w9WgXcQ", kind: "yt" }] },
+      { id: "cls11", track: "School", level: "Class 11", title: "Core Calculus – Class 11", teacher: "A R Senior Faculty", validity: "1 Year", fee: 1999, mrp: 3999, lectures: [{ id: "11-1", title: "Lec 01: Limits", dur: "64m", ytId: "dQw4w9WgXcQ", kind: "yt" }] },
+      { id: "cls12", track: "School", level: "Class 12", title: "Senior Board Mastery – Class 12", teacher: "A R Senior Faculty", validity: "1 Year", fee: 2199, mrp: 4299, lectures: [{ id: "12-1", title: "Lec 01: Definite Integrals", dur: "70m", ytId: "dQw4w9WgXcQ", kind: "yt" }] },
+      { id: "jee", track: "Competitive", level: "JEE Advanced", title: "Ranker Vault – JEE Advanced", teacher: "A R Senior Faculty", validity: "18 Months", fee: 3999, mrp: 7999, lectures: [{ id: "j-1", title: "Lec 01: Complex Numbers", dur: "85m", ytId: "dQw4w9WgXcQ", kind: "yt" }] },
+      { id: "net", track: "Competitive", level: "NET / JRF", title: "CSIR-NET & JRF Maths", teacher: "Dr. Abhilash L. N.", validity: "18 Months", fee: 4999, mrp: 9999, lectures: [{ id: "n-1", title: "Lec 01: Real Analysis", dur: "92m", ytId: "dQw4w9WgXcQ", kind: "yt" }] },
+      { id: "kset", track: "Competitive", level: "KSET", title: "KSET Paper-II Complete", teacher: "Dr. Abhilash L. N.", validity: "12 Months", fee: 3499, mrp: 6999, lectures: [{ id: "k-1", title: "Lec 01: Abstract Algebra", dur: "76m", ytId: "dQw4w9WgXcQ", kind: "yt" }] }
     ];
-
     const QUIZ = [
-      { level: "NET/JRF/KSET", q: "For a real symmetric matrix A, all eigenvalues are:", opts: ["Always zero", "Always real", "Purely imaginary", "Distinct only"], ans: 1, exp: "Spectral theorem guarantees real eigenvalues for real symmetric matrices." },
-      { level: "School/JEE", q: "Value of ∫₀^(π/2) log(tan x) dx is:", opts: ["π/2", "1", "0", "-π/2"], ans: 2, exp: "By King's property, I = -I, so 2I = 0 => I = 0." },
-      { level: "NET/JRF/KSET", q: "A sequence in a metric space is Cauchy if it is:", opts: ["Monotonic", "Bounded only", "Eventually contractive-close", "Convergent in every space"], ans: 2, exp: "d(x_m, x_n) -> 0 as m, n -> ∞; completeness is needed for convergence." },
-      { level: "School/JEE", q: "Number of real roots of x² + 4x + 5 = 0 is:", opts: ["0", "1", "2", "Infinite"], ans: 0, exp: "Discriminant Δ = 16 - 20 = -4 < 0." }
+      { q: "Eigenvalues of a real symmetric matrix are always:", opts: ["Zero", "Real", "Imaginary", "Distinct"], ans: 1 },
+      { q: "∫₀^(π/2) log(tan x) dx equals:", opts: ["π/2", "1", "0", "-π/2"], ans: 2 },
+      { q: "Real roots of x² + 4x + 5 = 0:", opts: ["0", "1", "2", "Infinite"], ans: 0 }
     ];
-
-    const FORMULAS = [
-      { topic: "Definite Integrals", items: "∫₀ᵃ f(x)dx = ∫₀ᵃ f(a-x)dx • Leibniz rule for differentiation under integral sign" },
-      { topic: "Linear Algebra", items: "det(A) = ∏λᵢ • trace(A) = ∑λᵢ • Rank-Nullity: dim(V) = rank(T) + nullity(T)" },
-      { topic: "Real Analysis", items: "Bolzano-Weierstrass: bounded sequence has convergent subseq • Heine-Borel in ℝⁿ" },
-      { topic: "ODE / PDE", items: "Wronskian W(y₁,y₂) ≠ 0 for linear independence • Characteristic eqn m² + pm + q = 0" }
-    ];
-
-    const PROMOS = { AR20: 0.20, NET10: 0.10 };
+    const PROMOS = { AR20: 0.2, NET10: 0.1 };
     const TRACKS = ["All", "School", "Competitive"];
     const LEVELS = ["All", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12", "JEE Advanced", "NET / JRF", "KSET"];
 
-    let activeTrack = "All";
-    let activeLevel = "All";
-    let quizFilter = "All";
-    let appliedPromo = null;
-
+    let cfg = JSON.parse(localStorage.getItem("ar_cfg") || "null") || DEFAULT_CFG;
+    let batches = JSON.parse(localStorage.getItem("ar_batches") || "null") || DEFAULT_BATCHES;
+    let teachers = JSON.parse(localStorage.getItem("ar_teachers") || "null") || [
+      { id: "t1", name: "Dr. Abhilash L. N.", subject: "Higher Maths (NET/JRF/KSET)", phone: "8951732203" },
+      { id: "t2", name: "A R Senior Faculty", subject: "JEE Advanced & Class 11–12", phone: "8951732203" }
+    ];
+    let students = JSON.parse(localStorage.getItem("ar_students") || "null") || [
+      { id: "s1", name: "Rohan Kulkarni", phone: "9845000001", batch: "Class 10" },
+      { id: "s2", name: "Sneha Patil", phone: "9845000002", batch: "NET / JRF" },
+      { id: "s3", name: "Kiran Gowda", phone: "9845000003", batch: "KSET" }
+    ];
+    let syllabusList = JSON.parse(localStorage.getItem("ar_syllabus") || "null") || [
+      { id: "sy1", batch: "Class 10", title: "Class 10 Complete Maths Syllabus (PDF)", url: "https://drive.google.com/" },
+      { id: "sy2", batch: "NET / JRF", title: "CSIR-NET Mathematical Sciences Official Syllabus", url: "https://drive.google.com/" }
+    ];
+    let notes = JSON.parse(localStorage.getItem("ar_notes") || "null") || [
+      { id: "n1", batch: "Class 10", title: "Quadratic Equations Formula Sheet", url: "https://drive.google.com/" }
+    ];
+    let doubts = JSON.parse(localStorage.getItem("ar_doubts") || "null") || [
+      { id: "d1", student: "Sneha Patil", batch: "NET / JRF", question: "Difference between uniform convergence and pointwise convergence?", reply: "Uniform convergence preserves continuity and interchange of limit with integral on [a,b]." }
+    ];
+    let attendance = JSON.parse(localStorage.getItem("ar_att") || "{}");
     let watched = JSON.parse(localStorage.getItem("ar_watched") || "[]");
-    let enrolled = JSON.parse(localStorage.getItem("ar_enrolled") || "[]");
-    let cartIds = JSON.parse(localStorage.getItem("ar_cart") || "[]");
-    let notesMap = JSON.parse(localStorage.getItem("ar_notes") || "{}");
-    let bestQuiz = Number(localStorage.getItem("ar_best_quiz") || "0");
+    let enrolled = JSON.parse(localStorage.getItem("ar_enrolled") || '["cls8"]');
+    let cart = JSON.parse(localStorage.getItem("ar_cart") || "[]");
+    let lecNotes = JSON.parse(localStorage.getItem("ar_lec_notes") || "{}");
+    let bestScore = Number(localStorage.getItem("ar_best") || "0");
+    let user = JSON.parse(localStorage.getItem("ar_user") || "null");
 
-    if (localStorage.getItem("ar_theme") === "dark") {
-      document.body.classList.add("dark");
-      document.getElementById("theme-btn").innerText = "☀️";
-    }
-    function toggleTheme() {
-      document.body.classList.toggle("dark");
-      const dark = document.body.classList.contains("dark");
-      localStorage.setItem("ar_theme", dark ? "dark" : "light");
-      document.getElementById("theme-btn").innerText = dark ? "☀️" : "🌙";
-    }
+    // In-memory store for locally uploaded video blobs (valid for current browser session)
+    const localVideoUrls = {};
 
-    function saveState() {
+    let activeTab = "batches", activeTrack = "All", activeLevel = "All", promo = null;
+    let quizIdx = 0, quizScore = 0, quizDone = false;
+
+    if (localStorage.getItem("ar_dark") === "1") { document.body.classList.add("dark"); document.getElementById("theme-btn").innerText = "☀️"; }
+    function toggleTheme() { document.body.classList.toggle("dark"); const d = document.body.classList.contains("dark"); localStorage.setItem("ar_dark", d ? "1" : "0"); document.getElementById("theme-btn").innerText = d ? "☀️" : "🌙"; }
+
+    function save() {
+      localStorage.setItem("ar_cfg", JSON.stringify(cfg));
+      localStorage.setItem("ar_batches", JSON.stringify(batches));
+      localStorage.setItem("ar_teachers", JSON.stringify(teachers));
+      localStorage.setItem("ar_students", JSON.stringify(students));
+      localStorage.setItem("ar_syllabus", JSON.stringify(syllabusList));
+      localStorage.setItem("ar_notes", JSON.stringify(notes));
+      localStorage.setItem("ar_doubts", JSON.stringify(doubts));
+      localStorage.setItem("ar_att", JSON.stringify(attendance));
       localStorage.setItem("ar_watched", JSON.stringify(watched));
       localStorage.setItem("ar_enrolled", JSON.stringify(enrolled));
-      localStorage.setItem("ar_cart", JSON.stringify(cartIds));
-      localStorage.setItem("ar_notes", JSON.stringify(notesMap));
+      localStorage.setItem("ar_cart", JSON.stringify(cart));
+      localStorage.setItem("ar_lec_notes", JSON.stringify(lecNotes));
+      localStorage.setItem("ar_user", JSON.stringify(user));
     }
 
-    function updateBadges() {
-      document.getElementById("cart-count").innerText = cartIds.length;
-      document.getElementById("enrolled-count").innerText = enrolled.length;
-      const totalLectures = BATCHES.reduce((s, b) => s + b.lectures.length, 0);
-      const pct = Math.round((watched.length / totalLectures) * 100);
-      document.getElementById("kpi-strip").innerHTML = `
-        <div class="kpi-card"><div><small>Lectures Completed</small><strong>${watched.length} / ${totalLectures}</strong></div><span>🎬</span></div>
-        <div class="kpi-card"><div><small>Overall Mastery</small><strong>${pct}%</strong></div><span>📈</span></div>
-        <div class="kpi-card"><div><small>Enrolled Batches</small><strong>${enrolled.length}</strong></div><span>🎓</span></div>
-        <div class="kpi-card"><div><small>Best DPP Score</small><strong>${bestQuiz} / ${QUIZ.length}</strong></div><span>🏆</span></div>
-      `;
+    function isTeacher() { return user && user.role === "teacher"; }
+    function extractYt(v) { const m = (v || "").match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : (v || "").trim(); }
+
+    function syncAuth() {
+      document.getElementById("cart-cnt").innerText = cart.length;
+      const pill = document.getElementById("role-pill");
+      const sl = document.getElementById("btn-s-login"), tl = document.getElementById("btn-t-login"), lo = document.getElementById("btn-logout");
+      if (user) {
+        pill.style.display = "inline-flex";
+        pill.innerText = `${isTeacher() ? "👨‍🏫 Teacher" : "🎓 Student"}: ${user.name}`;
+        sl.style.display = tl.style.display = "none"; lo.style.display = "inline-flex";
+      } else { pill.style.display = lo.style.display = "none"; sl.style.display = tl.style.display = "inline-flex"; }
     }
 
-    function renderFilters() {
-      document.getElementById("track-bar").innerHTML = TRACKS.map(t =>
-        `<button class="track-chip ${t === activeTrack ? "active" : ""}" onclick="setTrack('${t}')">${t === "All" ? "All Batches" : t + " Track"}</button>`
-      ).join("");
-      document.getElementById("level-bar").innerHTML = LEVELS.map(l =>
-        `<button class="level-btn ${l === activeLevel ? "active" : ""}" onclick="setLevel('${l}')">${l}</button>`
-      ).join("");
+    function openLogin(role) {
+      const t = role === "teacher";
+      document.getElementById("modal-box").innerHTML = `
+        <button class="close-btn" style="position:absolute;top:14px;right:16px;" onclick="closeModal()">&times;</button>
+        <h3>${t ? "👨‍🏫 Teacher Login" : "🎓 Student Login"}</h3>
+        <p style="font-size:0.83rem;color:var(--muted);margin:6px 0;">Demo: <b>${t ? "teacher / admin123" : "student / 1234"}</b></p>
+        <div class="grid-2">
+          <input id="lu" class="field" value="${t ? "teacher" : "student"}" />
+          <input id="lp" class="field" type="password" value="${t ? "admin123" : "1234"}" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px;" onclick="login('${role}')">Sign In</button>`;
+      document.getElementById("modal-overlay").classList.add("open");
     }
-    function setTrack(t) { activeTrack = t; activeLevel = "All"; renderFilters(); renderBatches(); }
-    function setLevel(l) { activeLevel = l; renderFilters(); renderBatches(); }
-    function resetFilters() { document.getElementById("search-input").value = ""; activeTrack = "All"; activeLevel = "All"; renderFilters(); renderBatches(); }
+    function login(role) {
+      const u = document.getElementById("lu").value.trim(), p = document.getElementById("lp").value.trim();
+      if (role === "teacher" && u === "teacher" && p === "admin123") user = { role: "teacher", name: "Teacher Admin" };
+      else if (role === "student" && u === "student" && p === "1234") user = { role: "student", name: "Rohan Kulkarni" };
+      else return alert("Invalid demo credentials.");
+      save(); syncAuth(); closeModal(); render();
+    }
+    function logout() { user = null; save(); syncAuth(); render(); }
 
-    function addToCart(id) {
-      if (!cartIds.includes(id)) { cartIds.push(id); saveState(); updateBadges(); }
-      openCartDrawer();
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".side-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      render();
     }
-    function removeFromCart(id) {
-      cartIds = cartIds.filter(x => x !== id);
-      saveState(); updateBadges(); openCartDrawer();
+
+    function render() {
+      syncAuth();
+      const main = document.getElementById("main-view");
+      if (activeTab === "batches") return renderBatchesView(main);
+      if (activeTab === "classroom") return renderClassroomView(main);
+      if (activeTab === "syllabus") return renderSyllabusView(main);
+      if (activeTab === "notes") return renderNotesView(main);
+      if (activeTab === "doubts") return renderDoubtsView(main);
+      if (activeTab === "upload") return renderUploadView(main);
+      if (activeTab === "attendance") return renderAttendanceView(main);
+      if (activeTab === "progress") return renderProgressView(main);
+      if (activeTab === "quiz") return renderQuizView(main);
+      if (activeTab === "payments") return renderPaymentsView(main);
+      if (activeTab === "teachers") return renderTeachersView(main);
+      if (activeTab === "students") return renderStudentsView(main);
+      if (activeTab === "contact") return renderContactView(main);
     }
-    function enrollBatch(id) {
-      if (!enrolled.includes(id)) { enrolled.push(id); saveState(); updateBadges(); renderBatches(); }
-      openPortalDrawer();
+
+    function renderBatchesView(main) {
+      const totalLecs = batches.reduce((s, b) => s + b.lectures.length, 0);
+      main.innerHTML = `
+        <section class="hero">
+          <div>
+            <div class="hero-chip">PW-Inspired Classroom • WhatsApp +91 ${cfg.phone}</div>
+            <h1>Recorded Mathematics Batches for Every Target</h1>
+            <p>Classes 8–12, JEE Advanced, CSIR-NET, JRF &amp; KSET with syllabus, notes, uploaded video recordings, doubt sessions, attendance, and progress tracking.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-gold" onclick="openPlayer('cls8','8-1')">▶ Open Classroom Player</button>
+              <button class="btn btn-ghost" style="color:#fff;background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.28);" onclick="switchTab('doubts')">❓ Ask a Doubt</button>
+            </div>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric"><strong>${batches.length} Batches</strong><span>8–12, JEE, NET, KSET</span></div>
+            <div class="metric"><strong>${totalLecs} Lectures</strong><span>Recorded Vault</span></div>
+            <div class="metric"><strong>${students.length} Students</strong><span>Enrolled Roster</span></div>
+            <div class="metric"><strong>${doubts.length} Doubts</strong><span>Active Q&amp;A Threads</span></div>
+          </div>
+        </section>
+        <div class="chips">${TRACKS.map(t => `<button class="chip ${t === activeTrack ? "active" : ""}" onclick="activeTrack='${t}';activeLevel='All';render();">${t}</button>`).join("")}</div>
+        <div class="levels">${LEVELS.map(l => `<button class="lvl ${l === activeLevel ? "active" : ""}" onclick="activeLevel='${l}';render();">${l}</button>`).join("")}</div>
+        <div class="cards" id="batch-cards"></div>`;
+      renderBatches();
     }
 
     function renderBatches() {
-      const q = document.getElementById("search-input").value.trim().toLowerCase();
-      const list = BATCHES.filter(b =>
-        (activeTrack === "All" || b.track === activeTrack) &&
-        (activeLevel === "All" || b.level === activeLevel) &&
-        (b.title.toLowerCase().includes(q) || b.level.toLowerCase().includes(q) || b.lectures.some(l => l.title.toLowerCase().includes(q)))
-      );
-
-      document.getElementById("batch-grid").innerHTML = list.map(b => {
+      const box = document.getElementById("batch-cards");
+      if (!box) return;
+      const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
+      const list = batches.filter(b => (activeTrack === "All" || b.track === activeTrack) && (activeLevel === "All" || b.level === activeLevel) &&
+        (b.title.toLowerCase().includes(q) || b.level.toLowerCase().includes(q) || b.lectures.some(l => l.title.toLowerCase().includes(q))));
+      box.innerHTML = list.map(b => {
         const done = b.lectures.filter(l => watched.includes(l.id)).length;
-        const pct = Math.round((done / b.lectures.length) * 100);
-        const off = Math.round(((b.mrp - b.fee) / b.mrp) * 100);
-        const isEnrolled = enrolled.includes(b.id);
+        const pct = b.lectures.length ? Math.round((done / b.lectures.length) * 100) : 0;
+        const isEnr = enrolled.includes(b.id);
         return `
-          <article class="batch-card">
-            <div class="batch-banner ${b.track === "Competitive" ? "comp" : ""}">
-              <div>
-                <span class="tag">${b.level}</span>
-                <h3 style="margin-top:8px;">${b.title}</h3>
-              </div>
-              <span class="tag">${isEnrolled ? "ENROLLED" : off + "% OFF"}</span>
+          <article class="card">
+            <div class="card-top ${b.track === "Competitive" ? "comp" : ""}">
+              <div><span class="pill">${b.level}</span><h3 style="margin-top:7px;">${b.title}</h3></div>
+              <span class="pill">${isEnr ? "ENROLLED" : "RECORDED"}</span>
             </div>
-            <div class="batch-body">
-              <div class="batch-meta">
-                <span>👨‍🏫 ${b.teacher}</span>
-                <span>🎬 ${b.lectures.length} Recorded</span>
-                <span>⏳ ${b.validity}</span>
+            <div class="card-body">
+              <div class="meta"><span>👨‍🏫 ${b.teacher}</span><span>🎬 ${b.lectures.length} lecs</span><span>⏳ ${b.validity}</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);font-weight:700;"><span>Progress</span><span>${pct}%</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+              <div class="lec-box">
+                ${b.lectures.map(l => `<div class="lec-row"><button class="lec-btn" onclick="openPlayer('${b.id}','${l.id}')">${watched.includes(l.id) ? "✅" : "▶"} ${l.title}</button><small style="color:var(--muted);">${l.dur}</small></div>`).join("")}
               </div>
-              <div class="progress-wrap">
-                <div class="progress-label"><span>Progress</span><span>${done}/${b.lectures.length} (${pct}%)</span></div>
-                <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-              </div>
-              <div class="lecture-preview">
-                ${b.lectures.map(l => `
-                  <div class="lecture-row">
-                    <button class="play-link" onclick="openPlayer('${b.id}','${l.id}')">
-                      ${watched.includes(l.id) ? "✅" : "▶"} ${l.title}
-                    </button>
-                    <small style="color:var(--muted);white-space:nowrap;">${l.dur}</small>
-                  </div>
-                `).join("")}
-              </div>
-              <div class="batch-footer">
-                <div><span class="price-now">₹${b.fee}</span><span class="price-mrp">₹${b.mrp}</span></div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <a class="btn btn-outline btn-sm" href="${b.notesUrl}" target="_blank">📄 DPP</a>
-                  ${isEnrolled
-                    ? `<button class="btn btn-primary btn-sm" onclick="openPlayer('${b.id}','${b.lectures[0].id}')">Resume</button>`
-                    : `<button class="btn btn-primary btn-sm" onclick="addToCart('${b.id}')">+ Cart</button>`
-                  }
+              <div class="card-foot">
+                <div><span class="price">₹${b.fee}</span><span class="strike">₹${b.mrp}</span></div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-ghost btn-sm" onclick="openPlayer('${b.id}','${b.lectures[0]?.id || ""}')">Watch</button>
+                  ${isEnr ? `<button class="btn btn-teal btn-sm" onclick="switchTab('classroom')">Classroom</button>` : `<button class="btn btn-primary btn-sm" onclick="addCart('${b.id}')">+ Cart</button>`}
                 </div>
               </div>
             </div>
-          </article>
-        `;
+          </article>`;
       }).join("");
-      updateBadges();
     }
 
-    function openPlayer(batchId, lectureId) {
-      const batch = BATCHES.find(b => b.id === batchId) || BATCHES[0];
-      const idx = Math.max(0, batch.lectures.findIndex(l => l.id === lectureId));
-      const lec = batch.lectures[idx];
-      const isDone = watched.includes(lec.id);
-      const nextLec = batch.lectures[(idx + 1) % batch.lectures.length];
-      const savedNote = notesMap[lec.id] || "";
+    function renderClassroomView(main) {
+      const my = batches.filter(b => enrolled.includes(b.id));
+      main.innerHTML = `<div class="panel"><h2>🎬 My Classroom</h2><p style="color:var(--muted);font-size:0.86rem;margin:4px 0 14px;">Resume enrolled batches, check notes, and track completion.</p>
+        ${my.length ? `<div class="cards">${my.map(b => `<div class="card"><div class="card-body"><h3>${b.title}</h3><p style="color:var(--muted);font-size:0.82rem;margin:6px 0 12px;">${b.lectures.filter(l => watched.includes(l.id)).length}/${b.lectures.length} completed</p><button class="btn btn-primary btn-sm" onclick="openPlayer('${b.id}','${b.lectures[0]?.id || ""}')">Resume Lecture</button></div></div>`).join("")}</div>` : `<p style="color:var(--muted);">No batches enrolled yet.</p>`}
+      </div>`;
+    }
 
-      document.getElementById("modal-box").innerHTML = `
-        <button class="close-btn" style="position:absolute;top:14px;right:16px;" onclick="closeModal()">&times;</button>
-        <div style="font-size:0.8rem;color:var(--primary);font-weight:800;">${batch.title} • ${lec.dur}</div>
-        <h3 style="margin-top:4px;">${lec.title}</h3>
-        <div class="video-box">
-          <iframe id="yt-frame" src="https://www.youtube.com/embed/${lec.ytId}" allowfullscreen></iframe>
+    // 1. Syllabus Attaching Portal
+    function renderSyllabusView(main) {
+      main.innerHTML = `<div class="panel"><h2>📑 Syllabus Attaching Portal</h2>
+        ${!isTeacher() ? `<p style="color:var(--muted);font-size:0.84rem;margin:6px 0;">Students can view/download syllabus below. Login as <b>Teacher</b> to attach new syllabus links.</p>` : ""}
+        <div class="grid-2">
+          <select id="sy-batch" class="field">${LEVELS.filter(l => l !== "All").map(l => `<option>${l}</option>`).join("")}</select>
+          <input id="sy-title" class="field" placeholder="Syllabus Title (e.g. Class 12 Term-1 Syllabus)" />
+          <input id="sy-url" class="field span-2" placeholder="Google Drive / PDF Syllabus URL" />
         </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:8px;" ${!isTeacher() ? "disabled" : ""} onclick="addSyllabus()">+ Attach Syllabus</button>
+        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Syllabus Title</th><th>Open</th><th></th></tr></thead><tbody>
+          ${syllabusList.map(s => `<tr><td>${s.batch}</td><td><strong>${s.title}</strong></td><td><a class="btn btn-ghost btn-sm" href="${s.url}" target="_blank">Open PDF</a></td><td>${isTeacher() ? `<button class="btn btn-danger btn-sm" onclick="syllabusList=syllabusList.filter(x=>x.id!=='${s.id}');save();render();">✕</button>` : ""}</td></tr>`).join("")}
+        </tbody></table></div></div>`;
+    }
+    function addSyllabus() {
+      const t = document.getElementById("sy-title").value.trim(), u = document.getElementById("sy-url").value.trim();
+      if (!t || !u) return alert("Enter syllabus title and URL.");
+      syllabusList.unshift({ id: "sy-" + Date.now(), batch: document.getElementById("sy-batch").value, title: t, url: u });
+      save(); render();
+    }
+
+    // 2. Notes Attaching Portal
+    function renderNotesView(main) {
+      main.innerHTML = `<div class="panel"><h2>📄 Notes Attaching Portal</h2>
+        <div class="grid-2">
+          <select id="nb" class="field">${LEVELS.filter(l => l !== "All").map(l => `<option>${l}</option>`).join("")}</select>
+          <input id="nt" class="field" placeholder="Notes / DPP Title" />
+          <input id="nu" class="field span-2" placeholder="Google Drive / PDF URL" />
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:8px;" ${!isTeacher() ? "disabled" : ""} onclick="addNote()">+ Attach Notes Link</button>
+        <div class="table-wrap"><table><thead><tr><th>Batch</th><th>Title</th><th>Open</th><th></th></tr></thead><tbody>
+          ${notes.map(n => `<tr><td>${n.batch}</td><td><strong>${n.title}</strong></td><td><a class="btn btn-ghost btn-sm" href="${n.url}" target="_blank">Open</a></td><td>${isTeacher() ? `<button class="btn btn-danger btn-sm" onclick="notes=notes.filter(x=>x.id!=='${n.id}');save();render();">✕</button>` : ""}</td></tr>`).join("")}
+        </tbody></table></div></div>`;
+    }
+    function addNote() {
+      const t = document.getElementById("nt").value.trim(), u = document.getElementById("nu").value.trim();
+      if (!t || !u) return alert("Enter title and URL.");
+      notes.unshift({ id: "n-" + Date.now(), batch: document.getElementById("nb").value, title: t, url: u });
+      save(); render();
+    }
+
+    // 3. Online Video Recording Uploading Portal
+    function renderUploadView(main) {
+      main.innerHTML = `<div class="panel"><h2>⬆️ Online Video Recording Uploading Portal</h2>
+        <p style="color:var(--muted);font-size:0.84rem;margin:4px 0 10px;">Attach a <b>YouTube / Drive video link</b> or select a <b>local .mp4/.webm recording</b> (plays during current session). Teacher login required.</p>
+        <div class="grid-2">
+          <select id="uv-batch" class="field">${batches.map(b => `<option value="${b.id}">${b.title}</option>`).join("")}</select>
+          <input id="uv-dur" class="field" value="45m" placeholder="Duration (e.g. 52m)" />
+          <input id="uv-title" class="field span-2" placeholder="Recording Title (e.g. Lec 02: Eigenvalues & Diagonalization)" />
+          <input id="uv-url" class="field span-2" placeholder="YouTube URL / Video ID (optional if uploading local file)" />
+          <div class="span-2">
+            <label style="font-size:0.82rem;font-weight:700;display:block;margin-bottom:5px;">Or Upload Local Video File (.mp4 / .webm):</label>
+            <input id="uv-file" type="file" accept="video/*" class="field" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" ${!isTeacher() ? "disabled" : ""} onclick="uploadVideoRecording()">⬆️ Upload Recording to Batch</button>
+      </div>`;
+    }
+    function uploadVideoRecording() {
+      const b = batches.find(x => x.id === document.getElementById("uv-batch").value);
+      const title = document.getElementById("uv-title").value.trim();
+      const dur = document.getElementById("uv-dur").value.trim() || "45m";
+      const file = document.getElementById("uv-file").files[0];
+      const ytRaw = document.getElementById("uv-url").value.trim();
+      if (!title) return alert("Enter a recording title.");
+      const lecId = b.id + "-" + Date.now();
+      if (file) {
+        localVideoUrls[lecId] = URL.createObjectURL(file);
+        b.lectures.push({ id: lecId, title: title + " (Uploaded File)", dur, ytId: "", kind: "local" });
+        save(); alert("Local video uploaded for this session!"); switchTab("batches");
+      } else if (ytRaw) {
+        b.lectures.push({ id: lecId, title, dur, ytId: extractYt(ytRaw), kind: "yt" });
+        save(); alert("Online video recording attached!"); switchTab("batches");
+      } else {
+        alert("Provide either a YouTube link or choose a local video file.");
+      }
+    }
+
+    // 4. Doubt Sessions Portal
+    function renderDoubtsView(main) {
+      main.innerHTML = `<div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h2>❓ Doubt Sessions Portal</h2>
+          <a class="btn btn-teal btn-sm" href="${cfg.doubtLiveLink}" target="_blank">🎥 Join Live Doubt Session</a>
+        </div>
+        ${isTeacher() ? `<div class="grid-2" style="margin-bottom:10px;">
+          <input id="dl-link" class="field" value="${cfg.doubtLiveLink}" placeholder="Google Meet / Zoom Doubt Session URL" />
+          <button class="btn btn-ghost btn-sm" onclick="cfg.doubtLiveLink=document.getElementById('dl-link').value.trim();save();render();">Save Live Link</button>
+        </div>` : ""}
+        <div class="grid-2">
+          <select id="db-batch" class="field">${LEVELS.filter(l => l !== "All").map(l => `<option>${l}</option>`).join("")}</select>
+          <input id="db-name" class="field" value="${user ? user.name : ""}" placeholder="Your Name" />
+          <textarea id="db-q" class="field span-2" rows="2" placeholder="Type your maths doubt or question..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="postDoubt()">Post Doubt</button>
+        <div style="margin-top:12px;">
+          ${doubts.map(d => `<div class="doubt-card">
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);"><strong>${d.student} • ${d.batch}</strong></div>
+            <p style="margin-top:4px;font-weight:700;">Q: ${d.question}</p>
+            ${d.reply ? `<div class="reply-box"><strong>Teacher Reply:</strong> ${d.reply}</div>` : `<div style="margin-top:6px;font-size:0.8rem;color:var(--muted);">Awaiting teacher reply...</div>`}
+            ${isTeacher() ? `<div style="display:flex;gap:6px;margin-top:8px;">
+              <input id="rep-${d.id}" class="field" placeholder="Write teacher reply..." value="${d.reply || ""}" />
+              <button class="btn btn-teal btn-sm" onclick="replyDoubt('${d.id}')">Reply</button>
+            </div>` : ""}
+          </div>`).join("")}
+        </div>
+      </div>`;
+    }
+    function postDoubt() {
+      const q = document.getElementById("db-q").value.trim();
+      if (!q) return alert("Enter your doubt.");
+      doubts.unshift({ id: "d-" + Date.now(), student: document.getElementById("db-name").value.trim() || "Student", batch: document.getElementById("db-batch").value, question: q, reply: "" });
+      save(); render();
+    }
+    function replyDoubt(id) {
+      const d = doubts.find(x => x.id === id);
+      if (d) { d.reply = document.getElementById("rep-" + id).value.trim(); save(); render(); }
+    }
+
+    // 5. Contact Portal
+    function renderContactView(main) {
+      main.innerHTML = `<div class="panel"><h2>📞 Contact Portal – ${cfg.academy}</h2>
+        <div class="kpis" style="margin-top:12px;">
+          <div class="kpi"><small>Phone / WhatsApp</small><strong>+91 ${cfg.phone}</strong></div>
+          <div class="kpi"><small>Email</small><strong style="font-size:0.95rem;">${cfg.email}</strong></div>
+          <div class="kpi"><small>Hours</small><strong style="font-size:0.92rem;">${cfg.hours}</strong></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <a class="btn btn-teal btn-sm" href="https://wa.me/${cfg.wa}" target="_blank">💬 Chat on WhatsApp</a>
+          <a class="btn btn-primary btn-sm" href="tel:+91${cfg.phone}">📞 Call +91 ${cfg.phone}</a>
+        </div>
+        <h3>Send Quick Message</h3>
+        <div class="grid-2">
+          <input id="c-name" class="field" placeholder="Your Name" />
+          <input id="c-phone" class="field" placeholder="Your Phone" />
+          <textarea id="c-msg" class="field span-2" rows="3" placeholder="How can we help you?"></textarea>
+        </div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="sendContactWa()">Send via WhatsApp</button>
+      </div>`;
+    }
+    function sendContactWa() {
+      const n = document.getElementById("c-name").value.trim(), m = document.getElementById("c-msg").value.trim();
+      if (!n || !m) return alert("Enter your name and message.");
+      window.open(`https://wa.me/${cfg.wa}?text=${encodeURIComponent(`*${cfg.academy} Inquiry*\nName: ${n}\nPhone: ${document.getElementById("c-phone").value.trim() || "-"}\nMessage: ${m}`)}`, "_blank");
+    }
+
+    // 6. Payment Link Portal
+    function renderPaymentsView(main) {
+      main.innerHTML = `<div class="panel"><h2>💳 Payment Link &amp; UPI Portal</h2>
+        <p style="margin:8px 0;">WhatsApp: <strong>+91 ${cfg.phone}</strong> • UPI: <strong>${cfg.upi}</strong> <button class="btn btn-ghost btn-sm" onclick="navigator.clipboard?.writeText('${cfg.upi}');alert('UPI copied!')">Copy</button></p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-          <button class="btn btn-outline btn-sm" onclick="toggleLectureDone('${batch.id}','${lec.id}')">${isDone ? "✅ Completed" : "Mark Completed"}</button>
-          <button class="btn btn-outline btn-sm" onclick="openPlayer('${batch.id}','${nextLec.id}')">Next Lecture &rarr;</button>
-          <a class="btn btn-outline btn-sm" href="${batch.notesUrl}" target="_blank">📥 Download DPP</a>
-          <button class="btn btn-primary btn-sm" onclick="enrollBatch('${batch.id}')">Activate Batch Access</button>
+          <a class="btn btn-teal btn-sm" href="${cfg.payLink}" target="_blank">Open Payment Link</a>
+          <a class="btn btn-primary btn-sm" href="https://wa.me/${cfg.wa}?text=Hello%20A%20R%20CLASSES%2C%20here%20is%20my%20payment%20confirmation." target="_blank">Send Payment Screenshot</a>
         </div>
-        <div class="card-box">
-          <strong style="font-size:0.88rem;">🗒️ Lecture Notes &amp; Timestamps (Auto-Saved)</strong>
-          <textarea class="field" rows="3" style="margin-top:8px;" placeholder="Jot down key theorems, counterexamples, or timestamps..." oninput="saveNote('${lec.id}', this.value)">${savedNote}</textarea>
+        <div class="grid-2">
+          <input id="pu" class="field" value="${cfg.upi}" placeholder="UPI ID" />
+          <input id="pp" class="field" value="${cfg.phone}" placeholder="10-digit WhatsApp" />
+          <input id="pl" class="field span-2" value="${cfg.payLink}" placeholder="Payment URL" />
         </div>
-      `;
-      document.getElementById("modal-overlay").classList.add("open");
+        <button class="btn btn-primary" style="margin-top:10px;" ${!isTeacher() ? "disabled" : ""} onclick="savePay()">Save Payment Settings</button></div>`;
+    }
+    function savePay() {
+      cfg.upi = document.getElementById("pu").value.trim() || cfg.upi;
+      cfg.phone = (document.getElementById("pp").value.replace(/\D/g, "").slice(-10)) || "8951732203";
+      cfg.wa = "91" + cfg.phone;
+      cfg.payLink = document.getElementById("pl").value.trim() || cfg.payLink;
+      save(); render(); alert("Saved!");
     }
 
-    function toggleLectureDone(batchId, lecId) {
-      watched = watched.includes(lecId) ? watched.filter(x => x !== lecId) : [...watched, lecId];
-      saveState(); renderBatches(); openPlayer(batchId, lecId);
+    function renderAttendanceView(main) {
+      const d = new Date().toISOString().slice(0, 10);
+      if (!attendance[d]) attendance[d] = {};
+      main.innerHTML = `<div class="panel"><h2>📅 Daily Class Attendance (${d})</h2>
+        <div class="table-wrap"><table><thead><tr><th>Student</th><th>Batch</th><th>Status</th><th>Mark</th></tr></thead><tbody>
+          ${students.map(s => { const st = attendance[d][s.id]; return `<tr><td><strong>${s.name}</strong></td><td>${s.batch}</td><td><span class="badge ${st === "P" ? "b-ok" : st === "A" ? "b-no" : ""}">${st || "Pending"}</span></td><td>
+            <button class="btn btn-teal btn-sm" ${!isTeacher() ? "disabled" : ""} onclick="markAtt('${d}','${s.id}','P')">P</button>
+            <button class="btn btn-danger btn-sm" ${!isTeacher() ? "disabled" : ""} onclick="markAtt('${d}','${s.id}','A')">A</button>
+          </td></tr>`; }).join("")}
+        </tbody></table></div></div>`;
     }
-    function saveNote(lecId, val) { notesMap[lecId] = val; saveState(); }
+    function markAtt(d, id, st) { attendance[d][id] = st; save(); render(); }
 
-    function openCartDrawer() {
-      const items = cartIds.map(id => BATCHES.find(b => b.id === id)).filter(Boolean);
-      const subtotal = items.reduce((s, b) => s + b.fee, 0);
-      const discRate = appliedPromo ? PROMOS[appliedPromo] : 0;
-      const discount = Math.round(subtotal * discRate);
-      const total = Math.max(0, subtotal - discount);
-
-      document.getElementById("drawer-box").innerHTML = `
-        <div class="drawer-head"><h3>🛒 Batch Cart (${items.length})</h3><button class="close-btn" onclick="closeDrawer()">&times;</button></div>
-        <div class="drawer-body">
-          ${items.length ? items.map(b => `
-            <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;">
-              <div><strong>${b.title}</strong><br><small style="color:var(--muted)">${b.level} • ₹${b.fee}</small></div>
-              <button class="btn btn-outline btn-sm" onclick="removeFromCart('${b.id}')">Remove</button>
-            </div>
-          `).join("") : `<p style="color:var(--muted);text-align:center;padding:32px;">Your batch cart is empty.</p>`}
-          <div class="card-box">
-            <div style="display:flex;gap:6px;">
-              <input id="promo-in" class="field" placeholder="Promo: AR20 or NET10" value="${appliedPromo || ""}" />
-              <button class="btn btn-outline btn-sm" onclick="applyPromo()">Apply</button>
-            </div>
-            <div style="margin-top:10px;font-size:0.88rem;">
-              <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span>₹${subtotal}</span></div>
-              ${discount ? `<div style="display:flex;justify-content:space-between;color:var(--emerald);font-weight:700;"><span>Promo (${appliedPromo})</span><span>−₹${discount}</span></div>` : ""}
-              <div style="display:flex;justify-content:space-between;font-weight:900;margin-top:6px;border-top:1px dashed var(--border);padding-top:6px;"><span>Total Payable</span><span>₹${total}</span></div>
-            </div>
-          </div>
-          <div class="card-box" style="font-size:0.84rem;">
-            <strong>UPI:</strong> ${CONFIG.upiId} <button class="btn btn-outline btn-sm" onclick="navigator.clipboard?.writeText('${CONFIG.upiId}');alert('UPI copied!')">Copy</button><br>
-            <a href="${CONFIG.paymentLink}" target="_blank" style="color:var(--primary);font-weight:700;display:inline-block;margin-top:6px;">Open Payment Gateway &rarr;</a>
-          </div>
+    function renderProgressView(main) {
+      const days = Object.keys(attendance);
+      const totalL = batches.reduce((s, b) => s + b.lectures.length, 0);
+      const pctL = totalL ? Math.round((watched.length / totalL) * 100) : 0;
+      main.innerHTML = `<div class="panel"><h2>📊 Learning Progress Report</h2>
+        <div class="kpis" style="margin-top:12px;">
+          <div class="kpi"><small>Video Completion</small><strong>${watched.length}/${totalL} (${pctL}%)</strong></div>
+          <div class="kpi"><small>Best DPP Score</small><strong>${bestScore}/${QUIZ.length}</strong></div>
+          <div class="kpi"><small>Enrolled Batches</small><strong>${enrolled.length}</strong></div>
         </div>
-        <div class="drawer-foot">
-          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="checkoutCart(${total})">Confirm on WhatsApp &amp; Unlock Portal</button>
-        </div>
-      `;
-      document.getElementById("drawer-overlay").classList.add("open");
+        <div class="table-wrap"><table><thead><tr><th>Student</th><th>Batch</th><th>Present Days</th><th>Attendance %</th></tr></thead><tbody>
+          ${students.map(s => { let p = 0, m = 0; days.forEach(d => { if (attendance[d][s.id]) { m++; if (attendance[d][s.id] === "P") p++; } }); return `<tr><td><strong>${s.name}</strong></td><td>${s.batch}</td><td>${p}/${m}</td><td>${m ? Math.round((p / m) * 100) : 0}%</td></tr>`; }).join("")}
+        </tbody></table></div></div>`;
     }
 
-    function applyPromo() {
-      const code = (document.getElementById("promo-in")?.value || "").trim().toUpperCase();
-      if (!PROMOS[code]) return alert("Use AR20 or NET10.");
-      appliedPromo = code;
-      openCartDrawer();
-    }
-
-    function checkoutCart(total) {
-      if (!cartIds.length) return alert("Add at least one batch.");
-      const names = cartIds.map(id => BATCHES.find(b => b.id === id)?.title).filter(Boolean);
-      cartIds.forEach(id => { if (!enrolled.includes(id)) enrolled.push(id); });
-      cartIds = [];
-      saveState(); renderBatches(); closeDrawer(); openPortalDrawer();
-      const msg = `*${CONFIG.academyName} – Cart Enrollment*\nBatches: ${names.join(", ")}\nTotal: ₹${total}${appliedPromo ? " (Code: " + appliedPromo + ")" : ""}`;
-      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    function openPortalDrawer() {
-      const myBatches = BATCHES.filter(b => enrolled.includes(b.id));
-      document.getElementById("drawer-box").innerHTML = `
-        <div class="drawer-head"><h3>👤 Student Portal</h3><button class="close-btn" onclick="closeDrawer()">&times;</button></div>
-        <div class="drawer-body">
-          ${myBatches.length ? myBatches.map(b => {
-            const done = b.lectures.filter(l => watched.includes(l.id)).length;
-            return `<div class="card-box">
-              <strong>${b.title}</strong><br><small style="color:var(--muted)">${done}/${b.lectures.length} lectures completed</small>
-              <div style="margin-top:8px;"><button class="btn btn-primary btn-sm" onclick="closeDrawer();openPlayer('${b.id}','${b.lectures[0].id}')">Open Lectures</button></div>
-            </div>`;
-          }).join("") : `<p style="color:var(--muted);text-align:center;padding:32px;">No batches unlocked yet. Add a batch to Cart or click Activate Batch Access inside any lecture.</p>`}
-        </div>
-      `;
-      document.getElementById("drawer-overlay").classList.add("open");
-    }
-
-    function openFormulaModal() {
-      document.getElementById("modal-box").innerHTML = `
-        <button class="close-btn" style="position:absolute;top:14px;right:16px;" onclick="closeModal()">&times;</button>
-        <h3>📐 Quick Formula &amp; Theorem Vault</h3>
-        <div class="formula-grid">
-          ${FORMULAS.map(f => `<div class="card-box"><strong>${f.topic}</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;line-height:1.45;">${f.items}</p></div>`).join("")}
-        </div>
-      `;
-      document.getElementById("modal-overlay").classList.add("open");
-    }
-
-    function openEnrollModal() {
-      document.getElementById("modal-box").innerHTML = `
-        <button class="close-btn" style="position:absolute;top:14px;right:16px;" onclick="closeModal()">&times;</button>
-        <h3>Quick Batch Inquiry – ${CONFIG.academyName}</h3>
-        <div class="form-grid">
-          <input id="e-name" class="field" placeholder="Student Full Name *" />
-          <input id="e-phone" class="field" placeholder="WhatsApp Number *" />
-          <select id="e-batch" class="field span-2">
-            ${BATCHES.map(b => `<option>${b.title} – ₹${b.fee}</option>`).join("")}
-          </select>
-        </div>
-        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px;" onclick="submitEnrollment()">Send Inquiry on WhatsApp</button>
-      `;
-      document.getElementById("modal-overlay").classList.add("open");
-    }
-
-    function submitEnrollment() {
-      const name = document.getElementById("e-name").value.trim();
-      const phone = document.getElementById("e-phone").value.trim();
-      if (!name || !phone) return alert("Enter Name and WhatsApp Number.");
-      const msg = `*${CONFIG.academyName} Inquiry*\nName: ${name}\nPhone: ${phone}\nBatch: ${document.getElementById("e-batch").value}`;
-      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    function openQuizModal(idx = 0, score = 0) {
-      const pool = quizFilter === "All" ? QUIZ : QUIZ.filter(q => q.level === quizFilter);
-      if (idx >= pool.length) {
-        if (score > bestQuiz) { bestQuiz = score; localStorage.setItem("ar_best_quiz", String(bestQuiz)); updateBadges(); }
-        document.getElementById("modal-box").innerHTML = `
-          <button class="close-btn" style="position:absolute;top:14px;right:16px;" onclick="closeModal()">&times;</button>
-          <h3>DPP Quiz Completed</h3>
-          <p style="margin:12px 0;font-size:1.05rem;">Score: <strong>${score} / ${pool.length}</strong> (Best: ${bestQuiz}/${QUIZ.length})</p>
-          <button class="btn btn-primary" onclick="openQuizModal(0,0)">Retry</button>
-        `;
-        document.getElementById("modal-overlay").classList.add("open");
+    function renderQuizView(main) {
+      if (quizDone) {
+        if (quizScore > bestScore) { bestScore = quizScore; localStorage.setItem("ar_best", String(bestScore)); }
+        main.innerHTML = `<div class="panel"><h2>📝 DPP Quiz Complete</h2><p style="margin:12px 0;">Score: <strong>${quizScore}/${QUIZ.length}</strong> (Best: ${bestScore}/${QUIZ.length})</p><button class="btn btn-primary" onclick="quizIdx=0;quizScore=0;quizDone=false;render();">Retry Quiz</button></div>`;
         return;
       }
-      const item = pool[idx];
-      document.getElementById("modal-box").innerHTML = `
-        <button class="close-btn" style="position:absolute;top:14px;right:16px;" onclick="closeModal()">&times;</button>
-        <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-          ${["All", "School/JEE", "NET/JRF/KSET"].map(f => `<button class="btn btn-outline btn-sm" onclick="quizFilter='${f}';openQuizModal(0,0);">${f}</button>`).join("")}
-        </div>
-        <div style="font-size:0.8rem;color:var(--primary);font-weight:800;">Q${idx + 1} of ${pool.length} • ${item.level}</div>
-        <h3 style="margin-top:4px;">${item.q}</h3>
-        <div id="q-opts">
-          ${item.opts.map((o, i) => `<button class="option-btn" onclick="answerQuiz(${idx},${score},${i},this)">${o}</button>`).join("")}
-        </div>
-        <div id="q-exp" style="margin-top:10px;font-size:0.85rem;color:var(--muted);"></div>
-      `;
-      document.getElementById("modal-overlay").classList.add("open");
+      const item = QUIZ[quizIdx];
+      main.innerHTML = `<div class="panel"><div style="font-size:0.78rem;color:var(--pw-indigo);font-weight:800;">Question ${quizIdx + 1}/${QUIZ.length}</div><h3 style="margin-top:4px;">${item.q}</h3>
+        ${item.opts.map((o, i) => `<button class="opt" onclick="ansQuiz(${i},this)">${o}</button>`).join("")}</div>`;
+    }
+    function ansQuiz(i) {
+      const ok = QUIZ[quizIdx].ans;
+      document.querySelectorAll(".opt").forEach((b, idx) => { b.disabled = true; if (idx === ok) b.classList.add("ok"); else if (idx === i) b.classList.add("bad"); });
+      if (i === ok) quizScore++;
+      setTimeout(() => { quizIdx++; if (quizIdx >= QUIZ.length) quizDone = true; render(); }, 650);
     }
 
-    function answerQuiz(idx, score, chosen, btn) {
-      const pool = quizFilter === "All" ? QUIZ : QUIZ.filter(q => q.level === quizFilter);
-      const item = pool[idx];
-      document.querySelectorAll("#q-opts .option-btn").forEach((b, i) => {
-        b.disabled = true;
-        if (i === item.ans) b.classList.add("correct");
-        else if (i === chosen) b.classList.add("wrong");
-      });
-      document.getElementById("q-exp").innerHTML = `<strong>Explanation:</strong> ${item.exp} <button class="btn btn-primary btn-sm" style="margin-left:8px;" onclick="openQuizModal(${idx + 1},${score + (chosen === item.ans ? 1 : 0)})">Next &rarr;</button>`;
+    function renderTeachersView(main) {
+      main.innerHTML = `<div class="panel"><h2>👨‍🏫 Teachers Name List</h2>
+        <div class="grid-2"><input id="tn" class="field" placeholder="Teacher Name" /><input id="tp" class="field" value="8951732203" /><input id="ts" class="field span-2" placeholder="Subjects" /></div>
+        <button class="btn btn-primary btn-sm" style="margin-top:8px;" ${!isTeacher() ? "disabled" : ""} onclick="addTeacher()">+ Add Teacher</button>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Subjects</th><th>Phone</th><th></th></tr></thead><tbody>${teachers.map(t => `<tr><td><strong>${t.name}</strong></td><td>${t.subject}</td><td>${t.phone}</td><td>${isTeacher() ? `<button class="btn btn-danger btn-sm" onclick="teachers=teachers.filter(x=>x.id!=='${t.id}');save();render();">✕</button>` : ""}</td></tr>`).join("")}</tbody></table></div></div>`;
+    }
+    function addTeacher() { const n = document.getElementById("tn").value.trim(); if (!n) return; teachers.push({ id: "t-" + Date.now(), name: n, phone: document.getElementById("tp").value.trim() || cfg.phone, subject: document.getElementById("ts").value.trim() || "Mathematics" }); save(); render(); }
+
+    function renderStudentsView(main) {
+      main.innerHTML = `<div class="panel"><h2>🧑‍🎓 Enrolled Students List</h2>
+        <div class="grid-2"><input id="sn" class="field" placeholder="Student Name" /><input id="sp" class="field" placeholder="Phone" /><select id="sb" class="field span-2">${LEVELS.filter(l => l !== "All").map(l => `<option>${l}</option>`).join("")}</select></div>
+        <button class="btn btn-primary btn-sm" style="margin-top:8px;" ${!isTeacher() ? "disabled" : ""} onclick="addStudent()">+ Enroll Student</button>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Batch</th><th></th></tr></thead><tbody>${students.map(s => `<tr><td><strong>${s.name}</strong></td><td>${s.phone}</td><td>${s.batch}</td><td>${isTeacher() ? `<button class="btn btn-danger btn-sm" onclick="students=students.filter(x=>x.id!=='${s.id}');save();render();">✕</button>` : ""}</td></tr>`).join("")}</tbody></table></div></div>`;
+    }
+    function addStudent() { const n = document.getElementById("sn").value.trim(); if (!n) return; students.push({ id: "s-" + Date.now(), name: n, phone: document.getElementById("sp").value.trim() || "-", batch: document.getElementById("sb").value }); save(); render(); }
+
+    function openPlayer(bId, lId) {
+      const b = batches.find(x => x.id === bId) || batches[0];
+      const l = b.lectures.find(x => x.id === lId) || b.lectures[0] || { id: "none", title: "No Lecture", ytId: "dQw4w9WgXcQ", dur: "0m", kind: "yt" };
+      if (!watched.includes(l.id)) { watched.push(l.id); save(); }
+      const localSrc = localVideoUrls[l.id];
+      const mediaHtml = l.kind === "local" && localSrc
+        ? `<video controls src="${localSrc}"></video>`
+        : `<iframe src="https://www.youtube.com/embed/${l.ytId || "dQw4w9WgXcQ"}" allowfullscreen></iframe>`;
+      document.getElementById("player-box").innerHTML = `
+        <button class="close-btn" style="position:absolute;top:14px;right:16px;" onclick="closePlayer()">&times;</button>
+        <div style="font-size:0.78rem;color:var(--pw-indigo);font-weight:800;">${b.title} • ${l.dur}</div>
+        <h3 style="margin-top:4px;">${l.title}</h3>
+        <div class="player-layout">
+          <div>
+            <div class="video-box">${mediaHtml}</div>
+            <div style="margin-top:10px;"><textarea class="field" rows="3" placeholder="Lecture notes & timestamps..." oninput="lecNotes['${l.id}']=this.value;save();">${lecNotes[l.id] || ""}</textarea></div>
+          </div>
+          <div class="playlist">
+            <div style="font-weight:800;font-size:0.84rem;margin-bottom:8px;">Batch Playlist</div>
+            ${b.lectures.map(x => `<button class="play-item ${x.id === l.id ? "active" : ""}" onclick="openPlayer('${b.id}','${x.id}')">${watched.includes(x.id) ? "✅" : "▶"} ${x.title} <small style="opacity:.7;">(${x.dur})</small></button>`).join("")}
+          </div>
+        </div>`;
+      document.getElementById("player-overlay").classList.add("open");
     }
 
+    function addCart(id) { if (!cart.includes(id)) { cart.push(id); save(); syncAuth(); } openCart(); }
+    function openCart() {
+      const items = cart.map(id => batches.find(b => b.id === id)).filter(Boolean);
+      const sub = items.reduce((s, b) => s + b.fee, 0);
+      const disc = Math.round(sub * (promo ? PROMOS[promo] : 0));
+      const total = Math.max(0, sub - disc);
+      document.getElementById("drawer-box").innerHTML = `
+        <div class="drawer-head"><h3>🛒 Cart (${items.length})</h3><button class="close-btn" onclick="closeCart()">&times;</button></div>
+        <div class="drawer-body">
+          ${items.length ? items.map(b => `<div class="card" style="padding:10px;margin-bottom:8px;flex-direction:row;justify-content:space-between;align-items:center;"><div><strong>${b.title}</strong><br><small style="color:var(--muted);">₹${b.fee}</small></div><button class="btn btn-ghost btn-sm" onclick="cart=cart.filter(x=>x!=='${b.id}');save();openCart();">Remove</button></div>`).join("") : `<p style="color:var(--muted);text-align:center;padding:24px;">Cart is empty.</p>`}
+          <div class="card" style="padding:12px;margin-top:8px;">
+            <div style="display:flex;gap:6px;"><input id="pc" class="field" placeholder="AR20 or NET10" value="${promo || ""}" /><button class="btn btn-ghost btn-sm" onclick="const k=(document.getElementById('pc').value||'').toUpperCase();if(!PROMOS[k])return alert('Use AR20 or NET10');promo=k;openCart();">Apply</button></div>
+            <div style="margin-top:10px;font-weight:800;display:flex;justify-content:space-between;"><span>Total</span><span>₹${total}</span></div>
+          </div>
+        </div>
+        <div class="drawer-foot"><button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="checkout(${total})">Pay / Confirm on WhatsApp (${cfg.phone})</button></div>`;
+      document.getElementById("drawer-overlay").classList.add("open");
+    }
+    function checkout(total) {
+      if (!cart.length) return alert("Add a batch first.");
+      const names = cart.map(id => batches.find(b => b.id === id)?.title).filter(Boolean);
+      cart.forEach(id => { if (!enrolled.includes(id)) enrolled.push(id); });
+      cart = []; promo = null; save(); render(); closeCart();
+      window.open(`https://wa.me/${cfg.wa}?text=${encodeURIComponent(`*${cfg.academy} Enrollment*\nBatches: ${names.join(", ")}\nTotal: ₹${total}\nUPI: ${cfg.upi}`)}`, "_blank");
+    }
+
+    function closePlayer() { document.getElementById("player-overlay").classList.remove("open"); render(); }
     function closeModal() { document.getElementById("modal-overlay").classList.remove("open"); }
-    function closeDrawer() { document.getElementById("drawer-overlay").classList.remove("open"); }
+    function closeCart() { document.getElementById("drawer-overlay").classList.remove("open"); }
 
-    renderFilters();
-    renderBatches();
+    render();
   </script>
 </body>
 </html>
